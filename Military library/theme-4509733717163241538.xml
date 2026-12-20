@@ -276,6 +276,8 @@ header {
     </b:if>
     <script expr:src='data:blog.dynamicViewsCommentsSrc'/>
     <b:include data='blog' name='google-analytics'/>
+    <link href='https://k7-academ.github.io' rel='preconnect'/>
+    <link crossorigin='anonymous' href='https://k7-academ.github.io/Blogger/fonts/fonts.css' rel='stylesheet'/>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -289,6 +291,71 @@ header {
      <!-- Google Tag Manager (noscript) -->
 <noscript><iframe height='0' src='https://www.googletagmanager.com/ns.html?id=AW-807904200' style='display:none;visibility:hidden' width='0'/></noscript>
 <!-- End Google Tag Manager (noscript) -->
+    <b:section class='blog-font-settings-hidden' id='blog-font-settings' name='Налаштування шрифтів блогу (GitHub)' showaddelement='false'>
+      <b:widget id='HTML901' locked='false' title='Шрифт тексту публікацій' type='HTML'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>KyivType Sans</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:content != &quot;&quot;'>
+            <style>
+              #blog-font-settings { display: none !important; }
+              :root { --blog-post-font: '<data:content/>', system-ui, -apple-system, sans-serif; }
+              body,
+              .post-body,
+              .post-body p,
+              .post-body li,
+              .post-body blockquote,
+              .article-content,
+              .article-content p,
+              .entry-content {
+                font-family: var(--blog-post-font) !important;
+              }
+            </style>
+          </b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML902' locked='false' title='Шрифт заголовків публікацій' type='HTML'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>UAF Memory</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:content != &quot;&quot;'>
+            <style>
+              :root { --blog-heading-font: '<data:content/>', system-ui, -apple-system, sans-serif; }
+              .post-title,
+              .post-title a,
+              h1.title,
+              .article-header .title,
+              .post-body h1,
+              .post-body h2,
+              .post-body h3,
+              .post-body h4 {
+                font-family: var(--blog-heading-font) !important;
+              }
+            </style>
+          </b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML903' locked='false' title='Шрифт блоків коду' type='HTML'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Source Code Pro</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:content != &quot;&quot;'>
+            <style>
+              :root { --blog-code-font: '<data:content/>', ui-monospace, Consolas, monospace; }
+              .post-body code,
+              .post-body pre,
+              .article-content code,
+              .article-content pre {
+                font-family: var(--blog-code-font) !important;
+              }
+            </style>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
     <b:if cond='data:blog.isDynamicViewsAvailable'>
       <div class='content'>
         <div class='content-outer'>

@@ -8,19 +8,16 @@
 <!-- КРОК 1. Вставити у <head> перед закривальним тегом </head> -->
 <link href='https://k7-academ.github.io' rel='preconnect'/>
 <link crossorigin='anonymous' href='https://k7-academ.github.io/Blogger/fonts/fonts.css' rel='stylesheet'/>
-<!-- Альтернатива (працює через CDN jsDelivr ще до активації GitHub Pages):
-<link href='https://cdn.jsdelivr.net' rel='preconnect'/>
-<link crossorigin='anonymous' href='https://cdn.jsdelivr.net/gh/K7-academ/Blogger@v1.0.0/fonts/fonts.css' rel='stylesheet'/>
--->
 
 
-<!-- КРОК 2. Вставити одразу після відкривального тегу <body>
-     Це створює розділ «Налаштування шрифтів блогу» в адмінпанелі Blogger -> «Макет» (Layout).
+<!-- КРОК 2. Вставити у <body> ПІСЛЯ всіх тегів <b:class .../> та <b:include name='skipNavigation'/>
+     Це створює розділ «Налаштування шрифтів блогу (GitHub)» в адмінпанелі Blogger -> «Макет» (Layout).
+     Використано тип HTML (просте текстове поле без WYSIWYG-форматування, щоб уникнути зайвих тегів).
      Власник блогу може у будь-який момент відкрити «Макет», змінити назву шрифту або
      вимкнути гаджет перемикачем «Показати цей гаджет» без редагування XML.
      Генерація CSS виконується на сервері Blogger (0 байт JavaScript, 0 CLS). -->
 <b:section class='blog-font-settings-hidden' id='blog-font-settings' name='Налаштування шрифтів блогу (GitHub)' showaddelement='false'>
-  <b:widget id='Text901' locked='false' title='Шрифт тексту публікацій' type='Text' version='2' visible='true'>
+  <b:widget id='HTML901' locked='false' title='Шрифт тексту публікацій' type='HTML' version='2' visible='true'>
     <b:widget-settings>
       <b:widget-setting name='content'>KyivType Sans</b:widget-setting>
     </b:widget-settings>
@@ -44,7 +41,7 @@
     </b:includable>
   </b:widget>
 
-  <b:widget id='Text902' locked='false' title='Шрифт заголовків публікацій' type='Text' version='2' visible='true'>
+  <b:widget id='HTML902' locked='false' title='Шрифт заголовків публікацій' type='HTML' version='2' visible='true'>
     <b:widget-settings>
       <b:widget-setting name='content'>e-Ukraine Head</b:widget-setting>
     </b:widget-settings>
@@ -67,7 +64,7 @@
     </b:includable>
   </b:widget>
 
-  <b:widget id='Text903' locked='false' title='Шрифт блоків коду' type='Text' version='2' visible='true'>
+  <b:widget id='HTML903' locked='false' title='Шрифт блоків коду' type='HTML' version='2' visible='true'>
     <b:widget-settings>
       <b:widget-setting name='content'>Source Code Pro</b:widget-setting>
     </b:widget-settings>
@@ -99,10 +96,4 @@
     Mono Biletik
     Refunk
     Source Code Pro
-
-  Альтернативно в «Тема -> Налаштувати -> Додатково -> Додати CSS» можна перевизначити:
-    :root {
-      --blog-post-font: 'KyivType Serif', Georgia, serif;
-      --blog-heading-font: 'KyivType Titling', Georgia, serif;
-    }
 -->
