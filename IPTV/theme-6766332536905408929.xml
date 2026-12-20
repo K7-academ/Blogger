@@ -5701,13 +5701,13 @@ window.addEventListener('load', function() {
                 <b:section id='header' name='Header' showaddelement='false'>
                   <b:widget id='Header1' locked='true' title='IPTV - інтернет телебачення в Україні (Заголовок)' type='Header' version='2' visible='true'>
                     <b:widget-settings>
-                      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/a/AVvXsEhX77qM2QLqtba8WwhUgxfYIbK6Jo4K-5AqnnQlmE1VmGUOxgoJDZLNHpCVLf_H-XEuDuvYFWEmKjh5mvha9TQNEGC36MP_JArBor8AoXNqpgP-eetUh3oGronzNPA_a-r7r5_nZC4WeriddWrbLSoxnmg-aNM1wBZEaZK1hzAGVO0aHsChrPF9JVHDJek=s991</b:widget-setting>
-                      <b:widget-setting name='displayHeight'>170</b:widget-setting>
-                      <b:widget-setting name='sectionWidth'>991</b:widget-setting>
+                      <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/a/AVvXsEi5DF4UpjnTM9AMc1qTDZyHAlFBK1NWcxxVPi48vGP35zYgzZOUwRBRodibBkscyB0W1gvE7exdfu85iKxR41DpHlQnf0wSMwPYjIpvTPMq3fXhzCimD9hOUDQ_-WYy1jIj14D-TjpU-4t61wliofQBoax0oG4ShDCxBM8a0bZvob-BntqLtUodkX4d9Uk=s1600</b:widget-setting>
+                      <b:widget-setting name='displayHeight'>267</b:widget-setting>
+                      <b:widget-setting name='sectionWidth'>1600</b:widget-setting>
                       <b:widget-setting name='useImage'>true</b:widget-setting>
                       <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
                       <b:widget-setting name='imagePlacement'>BEFORE_DESCRIPTION</b:widget-setting>
-                      <b:widget-setting name='displayWidth'>991</b:widget-setting>
+                      <b:widget-setting name='displayWidth'>1600</b:widget-setting>
                     </b:widget-settings>
                     <b:includable id='main' var='this'>
     <div class='header-widget'>
