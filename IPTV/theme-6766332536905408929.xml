@@ -5799,7 +5799,7 @@ window.addEventListener('load', function() {
                   <b:section id='page_list_top' name='Page List (Top)' showaddelement='false'>
                     <b:widget id='PageList1' locked='false' title='Сторінки' type='PageList' version='1'>
                       <b:widget-settings>
-                        <b:widget-setting name='pageListJson'><![CDATA[{"6628897096866270302":{"href":"https://iptv-in-ukraine.blogspot.com/p/live-iptv.html","position":0,"title":"  ▶   LIVE MUSIC    🇺🇦"},"5462558820626448192":{"href":"https://iptv-in-ukraine.blogspot.com/p/publications.html","position":1,"title":" 📖 ПУБЛІКАЦІЇ 📖 "}}]]></b:widget-setting>
+                        <b:widget-setting name='pageListJson'><![CDATA[{"6628897096866270302":{"href":"https://iptv-in-ukraine.blogspot.com/p/live-iptv.html","position":0,"title":"  ▶   LIVE MUSIC    🇺🇦"},"7471903491880092028":{"href":"https://iptv-in-ukraine.blogspot.com/p/live-football.html","position":1,"title":" ⚽ LIVE SPORT ⚽ "},"5462558820626448192":{"href":"https://iptv-in-ukraine.blogspot.com/p/publications.html","position":2,"title":" 📖 ПУБЛІКАЦІЇ 📖 "}}]]></b:widget-setting>
                         <b:widget-setting name='homeTitle'>Головна сторінка</b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
@@ -7187,7 +7187,7 @@ window.addEventListener('load', function() {
         <b:section id='sidebar' name='Sidebar' preferred='yes'>
           <b:widget id='PageList2' locked='false' title='' type='PageList' version='1'>
             <b:widget-settings>
-              <b:widget-setting name='pageListJson'><![CDATA[{"6628897096866270302":{"href":"https://iptv-in-ukraine.blogspot.com/p/live-iptv.html","position":1,"title":"  ▶   LIVE MUSIC    🇺🇦"},"link0":{"href":"http://iptv-in-ukraine.blogspot.com/","position":0,"title":"Головна сторінка"},"5462558820626448192":{"href":"https://iptv-in-ukraine.blogspot.com/p/publications.html","position":2,"title":" 📖 ПУБЛІКАЦІЇ 📖 "}}]]></b:widget-setting>
+              <b:widget-setting name='pageListJson'><![CDATA[{"link0":{"href":"http://iptv-in-ukraine.blogspot.com/","position":0,"title":"Головна сторінка"},"6628897096866270302":{"href":"https://iptv-in-ukraine.blogspot.com/p/live-iptv.html","position":1,"title":"  ▶   LIVE MUSIC    🇺🇦"},"7471903491880092028":{"href":"https://iptv-in-ukraine.blogspot.com/p/live-football.html","position":2,"title":" ⚽ LIVE SPORT ⚽ "},"5462558820626448192":{"href":"https://iptv-in-ukraine.blogspot.com/p/publications.html","position":3,"title":" 📖 ПУБЛІКАЦІЇ 📖 "}}]]></b:widget-setting>
               <b:widget-setting name='homeTitle'>Головна сторінка</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
