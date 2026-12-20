@@ -128,7 +128,7 @@
 @font-face {
   font-family: 'e-Ukraine Head';
   src: url('./e-ukraine-head-400.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -227,7 +227,7 @@
 @font-face {
   font-family: 'Kyiv Region';
   src: url('./kyiv-region-400.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -236,7 +236,7 @@
 @font-face {
   font-family: 'Opir';
   src: url('./opir-400.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -245,7 +245,7 @@
 @font-face {
   font-family: 'Mono Biletik';
   src: url('./mono-biletik-400.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -254,7 +254,7 @@
 @font-face {
   font-family: 'Refunk';
   src: url('./refunk-900.woff2') format('woff2');
-  font-weight: 900;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
