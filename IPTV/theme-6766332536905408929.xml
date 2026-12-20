@@ -5373,66 +5373,321 @@ window.addEventListener('load', function() {
     <b:class cond='data:view.isSingleItem' name='item-view'/>
     <b:class name='version-1-3-3'/>
     <b:include name='skipNavigation'/>
-    <b:section class='blog-font-settings-hidden' id='blog-font-settings' name='Налаштування шрифтів блогу (GitHub)' showaddelement='false'>
-      <b:widget id='HTML901' locked='false' title='Шрифт тексту публікацій' type='HTML' version='2' visible='true'>
+    <b:section class='blog-font-settings-hidden' id='blog-font-body-settings' name='Шрифт тексту публікацій — увімкніть ОДИН варіант' showaddelement='false'>
+      <b:widget id='HTML901' locked='false' title='Текст: KyivType Sans' type='HTML' version='2' visible='true'>
         <b:widget-settings>
-          <b:widget-setting name='content'>KyivType Sans</b:widget-setting>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт KyivType Sans для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'>
-          <b:if cond='data:content != &quot;&quot;'>
-            <style>
-              #blog-font-settings { display: none !important; }
-              :root { --blog-post-font: '<data:content/>', system-ui, -apple-system, sans-serif; }
-              .post-body,
-              .post-body p,
-              .post-body li,
-              .post-body blockquote,
-              body.homepage-view .post-body,
-              body.index-view .post-body,
-              body.homepage-view .post-snippet,
-              body.index-view .post-snippet {
-                font-family: var(--blog-post-font) !important;
-              }
-            </style>
-          </b:if>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'KyivType Sans', system-ui, -apple-system, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
         </b:includable>
       </b:widget>
-      <b:widget id='HTML902' locked='false' title='Шрифт заголовків публікацій' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML902' locked='false' title='Текст: KyivType Serif' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'>e-Ukraine Head</b:widget-setting>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт KyivType Serif для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'>
-          <b:if cond='data:content != &quot;&quot;'>
-            <style>
-              :root { --blog-heading-font: '<data:content/>', system-ui, -apple-system, sans-serif; }
-              .post-title,
-              .post-title a,
-              .post-body h1,
-              .post-body h2,
-              .post-body h3,
-              .post-body h4,
-              body.homepage-view .post-title,
-              body.index-view .post-title {
-                font-family: var(--blog-heading-font) !important;
-              }
-            </style>
-          </b:if>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'KyivType Serif', Georgia, serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
         </b:includable>
       </b:widget>
-      <b:widget id='HTML903' locked='false' title='Шрифт блоків коду' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML903' locked='false' title='Текст: KyivType Titling' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'>Source Code Pro</b:widget-setting>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт KyivType Titling для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'>
-          <b:if cond='data:content != &quot;&quot;'>
-            <style>
-              :root { --blog-code-font: '<data:content/>', ui-monospace, Consolas, monospace; }
-              .post-body code,
-              .post-body pre {
-                font-family: var(--blog-code-font) !important;
-              }
-            </style>
-          </b:if>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'KyivType Titling', Georgia, serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML904' locked='false' title='Текст: e-Ukraine Head' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт e-Ukraine Head для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'e-Ukraine Head', system-ui, -apple-system, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML905' locked='false' title='Текст: UAF Memory' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт UAF Memory для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'UAF Memory', system-ui, -apple-system, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML906' locked='false' title='Текст: NAMU' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт NAMU для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'NAMU', system-ui, -apple-system, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML907' locked='false' title='Текст: Volja' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Volja для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'Volja', system-ui, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML908' locked='false' title='Текст: Kyiv Region' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Kyiv Region для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'Kyiv Region', system-ui, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML909' locked='false' title='Текст: Opir' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Opir для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'Opir', system-ui, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML910' locked='false' title='Текст: Mono Biletik' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Mono Biletik для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'Mono Biletik', ui-monospace, Consolas, monospace; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML911' locked='false' title='Текст: Refunk' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Refunk для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'Refunk', system-ui, sans-serif; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML912' locked='false' title='Текст: Source Code Pro' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Source Code Pro для тексту публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-post-font: 'Source Code Pro', ui-monospace, Consolas, monospace; }
+            .post-body, .post-body p, .post-body li, .post-body blockquote, body.homepage-view .post-body, body.index-view .post-body, body.homepage-view .post-snippet, body.index-view .post-snippet { font-family: var(--blog-post-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <b:section class='blog-font-settings-hidden' id='blog-font-heading-settings' name='Шрифт заголовків публікацій — увімкніть ОДИН варіант' showaddelement='false'>
+      <b:widget id='HTML921' locked='false' title='Заголовки: KyivType Sans' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт KyivType Sans для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'KyivType Sans', system-ui, -apple-system, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML922' locked='false' title='Заголовки: KyivType Serif' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт KyivType Serif для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'KyivType Serif', Georgia, serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML923' locked='false' title='Заголовки: KyivType Titling' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт KyivType Titling для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'KyivType Titling', Georgia, serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML924' locked='false' title='Заголовки: e-Ukraine Head' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт e-Ukraine Head для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'e-Ukraine Head', system-ui, -apple-system, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML925' locked='false' title='Заголовки: UAF Memory' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт UAF Memory для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'UAF Memory', system-ui, -apple-system, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML926' locked='false' title='Заголовки: NAMU' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт NAMU для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'NAMU', system-ui, -apple-system, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML927' locked='false' title='Заголовки: Volja' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Volja для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'Volja', system-ui, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML928' locked='false' title='Заголовки: Kyiv Region' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Kyiv Region для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'Kyiv Region', system-ui, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML929' locked='false' title='Заголовки: Opir' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Opir для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'Opir', system-ui, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML930' locked='false' title='Заголовки: Mono Biletik' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Mono Biletik для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'Mono Biletik', ui-monospace, Consolas, monospace; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML931' locked='false' title='Заголовки: Refunk' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Refunk для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'Refunk', system-ui, sans-serif; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML932' locked='false' title='Заголовки: Source Code Pro' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Source Code Pro для заголовків публікацій (інші шрифти цієї секції вимкніть).</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-heading-font: 'Source Code Pro', ui-monospace, Consolas, monospace; }
+            .post-title, .post-title a, .post-body h1, .post-body h2, .post-body h3, .post-body h4, body.homepage-view .post-title, body.index-view .post-title { font-family: var(--blog-heading-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <b:section class='blog-font-settings-hidden' id='blog-font-code-settings' name='Шрифт блоків коду — увімкніть ОДИН варіант' showaddelement='false'>
+      <b:widget id='HTML941' locked='false' title='Код: Source Code Pro' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Source Code Pro для блоків коду.</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-code-font: 'Source Code Pro', ui-monospace, Consolas, monospace; }
+            .post-body code, .post-body pre { font-family: var(--blog-code-font) !important; }
+          </style>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML942' locked='false' title='Код: Mono Biletik' type='HTML' version='2' visible='false'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>Перемкніть «Показати цей гаджет» вище, щоб увімкнути або вимкнути шрифт Mono Biletik для блоків коду.</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <style>
+            #blog-font-body-settings, #blog-font-heading-settings, #blog-font-code-settings { display: none !important; }
+            :root { --blog-code-font: 'Mono Biletik', ui-monospace, Consolas, monospace; }
+            .post-body code, .post-body pre { font-family: var(--blog-code-font) !important; }
+          </style>
         </b:includable>
       </b:widget>
     </b:section>
