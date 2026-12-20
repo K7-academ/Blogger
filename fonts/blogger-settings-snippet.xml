@@ -1,0 +1,108 @@
+<!-- =========================================================================
+  ІНТЕГРАЦІЯ ШРИФТІВ З GITHUB PAGES У BLOGGER З МОЖЛИВІСТЮ ВИБОРУ В НАЛАШТУВАННЯХ
+  Репозиторій: https://github.com/K7-academ/Blogger (тег v1.0.0)
+  GitHub Pages: https://k7-academ.github.io/Blogger/fonts/fonts.css
+  jsDelivr CDN: https://cdn.jsdelivr.net/gh/K7-academ/Blogger@v1.0.0/fonts/fonts.css
+  ========================================================================= -->
+
+<!-- КРОК 1. Вставити у <head> перед закривальним тегом </head> -->
+<link href='https://k7-academ.github.io' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://k7-academ.github.io/Blogger/fonts/fonts.css' rel='stylesheet'/>
+<!-- Альтернатива (працює через CDN jsDelivr ще до активації GitHub Pages):
+<link href='https://cdn.jsdelivr.net' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://cdn.jsdelivr.net/gh/K7-academ/Blogger@v1.0.0/fonts/fonts.css' rel='stylesheet'/>
+-->
+
+
+<!-- КРОК 2. Вставити одразу після відкривального тегу <body>
+     Це створює розділ «Налаштування шрифтів блогу» в адмінпанелі Blogger -> «Макет» (Layout).
+     Власник блогу може у будь-який момент відкрити «Макет», змінити назву шрифту або
+     вимкнути гаджет перемикачем «Показати цей гаджет» без редагування XML.
+     Генерація CSS виконується на сервері Blogger (0 байт JavaScript, 0 CLS). -->
+<b:section class='blog-font-settings-hidden' id='blog-font-settings' name='Налаштування шрифтів блогу (GitHub)' showaddelement='false'>
+  <b:widget id='Text901' locked='false' title='Шрифт тексту публікацій' type='Text' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>KyivType Sans</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:content != &quot;&quot;'>
+        <style>
+          #blog-font-settings { display: none !important; }
+          :root { --blog-post-font: '<data:content/>', system-ui, -apple-system, sans-serif; }
+          .post-body,
+          .post-body p,
+          .post-body li,
+          .post-body blockquote,
+          body.homepage-view .post-body,
+          body.index-view .post-body,
+          body.homepage-view .post-snippet,
+          body.index-view .post-snippet {
+            font-family: var(--blog-post-font) !important;
+          }
+        </style>
+      </b:if>
+    </b:includable>
+  </b:widget>
+
+  <b:widget id='Text902' locked='false' title='Шрифт заголовків публікацій' type='Text' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>e-Ukraine Head</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:content != &quot;&quot;'>
+        <style>
+          :root { --blog-heading-font: '<data:content/>', system-ui, -apple-system, sans-serif; }
+          .post-title,
+          .post-title a,
+          .post-body h1,
+          .post-body h2,
+          .post-body h3,
+          .post-body h4,
+          body.homepage-view .post-title,
+          body.index-view .post-title {
+            font-family: var(--blog-heading-font) !important;
+          }
+        </style>
+      </b:if>
+    </b:includable>
+  </b:widget>
+
+  <b:widget id='Text903' locked='false' title='Шрифт блоків коду' type='Text' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>Source Code Pro</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+      <b:if cond='data:content != &quot;&quot;'>
+        <style>
+          :root { --blog-code-font: '<data:content/>', ui-monospace, Consolas, monospace; }
+          .post-body code,
+          .post-body pre {
+            font-family: var(--blog-code-font) !important;
+          }
+        </style>
+      </b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<!--
+  ДОСТУПНІ НАЗВИ ШРИФТІВ (копіюйте точно у поле вмісту гаджета в розділі «Макет»):
+    KyivType Sans
+    KyivType Serif
+    KyivType Titling
+    e-Ukraine Head
+    UAF Memory
+    NAMU
+    Volja
+    Kyiv Region
+    Opir
+    Mono Biletik
+    Refunk
+    Source Code Pro
+
+  Альтернативно в «Тема -> Налаштувати -> Додатково -> Додати CSS» можна перевизначити:
+    :root {
+      --blog-post-font: 'KyivType Serif', Georgia, serif;
+      --blog-heading-font: 'KyivType Titling', Georgia, serif;
+    }
+-->

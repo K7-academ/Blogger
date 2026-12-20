@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог вебшрифтів — K7-academ/Blogger</title>
+  <link rel="stylesheet" href="./fonts.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #001112;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(153, 252, 255, 0.22);
+      --accent: #99fcff;
+      --text: #eef6f6;
+      --muted: #9eb3b4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-kyivtype-sans);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 {
+      font-family: var(--font-e-ukraine-head);
+      color: var(--accent);
+      margin-top: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin: 20px 0 28px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    @media (max-width: 720px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    input[type="text"], select {
+      background: #021c1e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 8px;
+    }
+    .fname { font-weight: 700; color: var(--accent); font-size: 16px; }
+    .badge { font-size: 12px; color: var(--muted); }
+    .sample {
+      min-height: 82px;
+      word-break: break-word;
+      margin: 4px 0;
+    }
+    .actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+    button {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent); color: #001112; }
+    code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-source-code-pro);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Каталог вебшрифтів для Blogger</h1>
+    <p>Підключення таблиці стилів через GitHub Pages: <code>https://k7-academ.github.io/Blogger/fonts/fonts.css</code></p>
+    <p>Резервне підключення через jsDelivr CDN: <code>https://cdn.jsdelivr.net/gh/K7-academ/Blogger@v1.0.0/fonts/fonts.css</code></p>
+
+    <div class="controls">
+      <input id="sampleText" type="text" value="Жебракують філософи при ґанку церкви в Гадячі, ще й шатро їхнє п’яне знаємо. 0123456789 IPTV Україна">
+      <select id="sizeSelect" aria-label="Розмір шрифту">
+        <option value="16px">16px</option>
+        <option value="20px" selected>20px</option>
+        <option value="26px">26px</option>
+        <option value="32px">32px</option>
+      </select>
+      <select id="weightSelect" aria-label="Насиченість шрифту">
+        <option value="300">300 (Light)</option>
+        <option value="400" selected>400 (Regular)</option>
+        <option value="500">500 (Medium)</option>
+        <option value="700">700 (Bold)</option>
+        <option value="900">900 (Black)</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const fonts = [
+      { name: 'KyivType Sans',    weights: '300, 400, 500, 700, 800, 900', role: 'Основний текст / UI', cssVar: '--font-kyivtype-sans' },
+      { name: 'KyivType Serif',   weights: '300, 400, 500, 700, 800, 900', role: 'Статті / лонгріди',   cssVar: '--font-kyivtype-serif' },
+      { name: 'KyivType Titling', weights: '400, 500, 700, 900',           role: 'Заголовки',           cssVar: '--font-kyivtype-titling' },
+      { name: 'e-Ukraine Head',   weights: '400',                          role: 'Заголовки / інтерфейс', cssVar: '--font-e-ukraine-head' },
+      { name: 'UAF Memory',       weights: '300, 400, 500, 700, 900',      role: 'Заголовки / текст',   cssVar: '--font-uaf-memory' },
+      { name: 'NAMU',             weights: '300, 400, 500, 700, 800',      role: 'Гротеск / заголовки', cssVar: '--font-namu' },
+      { name: 'Volja',            weights: '400, 900',                     role: 'Акцидентні заголовки', cssVar: '--font-volja' },
+      { name: 'Kyiv Region',      weights: '400',                          role: 'Заголовки / анонси',  cssVar: '--font-kyiv-region' },
+      { name: 'Opir',             weights: '400',                          role: 'Акцидентні заголовки', cssVar: '--font-opir' },
+      { name: 'Mono Biletik',     weights: '400',                          role: 'Моноширинний / акценти', cssVar: '--font-mono-biletik' },
+      { name: 'Refunk',           weights: '900',                          role: 'Дисплейні заголовки', cssVar: '--font-refunk' },
+      { name: 'Source Code Pro',  weights: '400, 500, 600, 700',           role: 'Код / технічні вставки', cssVar: '--font-source-code-pro' }
+    ];
+
+    const grid = document.getElementById('grid');
+    const textInput = document.getElementById('sampleText');
+    const sizeSelect = document.getElementById('sizeSelect');
+    const weightSelect = document.getElementById('weightSelect');
+
+    function copyText(val, btn) {
+      navigator.clipboard.writeText(val).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Скопійовано';
+        setTimeout(() => btn.textContent = orig, 1200);
+      });
+    }
+
+    function render() {
+      grid.innerHTML = '';
+      for (const f of fonts) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="meta">
+            <span class="fname">${f.name}</span>
+            <span class="badge">${f.role}</span>
+          </div>
+          <div class="badge">Вага: ${f.weights}</div>
+          <div class="sample" style="font-family: '${f.name}', sans-serif; font-size: ${sizeSelect.value}; font-weight: ${weightSelect.value};">
+            ${textInput.value}
+          </div>
+          <div class="actions">
+            <button type="button" data-copy="${f.name}">Копіювати назву (для Макету)</button>
+            <button type="button" data-copy=":root { --blog-post-font: var(${f.cssVar}); }">Копіювати CSS</button>
+          </div>
+        `;
+        card.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => copyText(b.dataset.copy, b));
+        });
+        grid.appendChild(card);
+      }
+    }
+
+    textInput.addEventListener('input', render);
+    sizeSelect.addEventListener('change', render);
+    weightSelect.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>

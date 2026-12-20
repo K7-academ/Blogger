@@ -1,0 +1,322 @@
+/* ==========================================================================
+   K7-academ/Blogger — Web Fonts Stylesheet (WOFF2)
+   GitHub Pages: https://k7-academ.github.io/Blogger/fonts/fonts.css
+   jsDelivr CDN: https://cdn.jsdelivr.net/gh/K7-academ/Blogger@v1.0.0/fonts/fonts.css
+   All @font-face rules use relative URLs and font-display: swap.
+   Browsers download only the specific font weights actually used on the page.
+   ========================================================================== */
+
+/* --- 1. KyivType Sans (Freeware, commercial & non-commercial use) --- */
+@font-face {
+  font-family: 'KyivType Sans';
+  src: url('./kyivtype-sans-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Sans';
+  src: url('./kyivtype-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Sans';
+  src: url('./kyivtype-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Sans';
+  src: url('./kyivtype-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Sans';
+  src: url('./kyivtype-sans-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Sans';
+  src: url('./kyivtype-sans-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 2. KyivType Serif (Freeware, commercial & non-commercial use) --- */
+@font-face {
+  font-family: 'KyivType Serif';
+  src: url('./kyivtype-serif-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Serif';
+  src: url('./kyivtype-serif-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Serif';
+  src: url('./kyivtype-serif-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Serif';
+  src: url('./kyivtype-serif-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Serif';
+  src: url('./kyivtype-serif-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Serif';
+  src: url('./kyivtype-serif-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 3. KyivType Titling (Freeware, commercial & non-commercial use) --- */
+@font-face {
+  font-family: 'KyivType Titling';
+  src: url('./kyivtype-titling-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Titling';
+  src: url('./kyivtype-titling-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Titling';
+  src: url('./kyivtype-titling-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KyivType Titling';
+  src: url('./kyivtype-titling-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 4. e-Ukraine Head (CC BY 4.0 — Ministry of Digital Transformation of Ukraine) --- */
+@font-face {
+  font-family: 'e-Ukraine Head';
+  src: url('./e-ukraine-head-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 5. UAF Memory (CC BY-ND 4.0 — Armed Forces of Ukraine) --- */
+@font-face {
+  font-family: 'UAF Memory';
+  src: url('./uaf-memory-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'UAF Memory';
+  src: url('./uaf-memory-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'UAF Memory';
+  src: url('./uaf-memory-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'UAF Memory';
+  src: url('./uaf-memory-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'UAF Memory';
+  src: url('./uaf-memory-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 6. NAMU (CC BY-ND 4.0 — Dmytro Rastvortsev / National Art Museum of Ukraine) --- */
+@font-face {
+  font-family: 'NAMU';
+  src: url('./namu-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NAMU';
+  src: url('./namu-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NAMU';
+  src: url('./namu-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NAMU';
+  src: url('./namu-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NAMU';
+  src: url('./namu-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 7. Volja (Open Ukrainian ceremonial typeface — Marchela Mozhyna) --- */
+@font-face {
+  font-family: 'Volja';
+  src: url('./volja-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Volja';
+  src: url('./volja-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 8. Kyiv Region (CC BY-ND 4.0 — White Studio Design) --- */
+@font-face {
+  font-family: 'Kyiv Region';
+  src: url('./kyiv-region-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 9. Opir (SIL Open Font License) --- */
+@font-face {
+  font-family: 'Opir';
+  src: url('./opir-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 10. Mono Biletik (Free for commercial & personal use — Olga Butyrska) --- */
+@font-face {
+  font-family: 'Mono Biletik';
+  src: url('./mono-biletik-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 11. Refunk (CC BY-ND 4.0) --- */
+@font-face {
+  font-family: 'Refunk';
+  src: url('./refunk-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 12. Source Code Pro (SIL OFL 1.1 — Adobe) --- */
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('./source-code-pro-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('./source-code-pro-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('./source-code-pro-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('./source-code-pro-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   CSS Custom Properties for Easy Switching in Blogger Settings
+   ========================================================================== */
+:root {
+  --font-kyivtype-sans: 'KyivType Sans', system-ui, -apple-system, sans-serif;
+  --font-kyivtype-serif: 'KyivType Serif', Georgia, serif;
+  --font-kyivtype-titling: 'KyivType Titling', Georgia, serif;
+  --font-e-ukraine-head: 'e-Ukraine Head', system-ui, -apple-system, sans-serif;
+  --font-uaf-memory: 'UAF Memory', system-ui, -apple-system, sans-serif;
+  --font-namu: 'NAMU', system-ui, -apple-system, sans-serif;
+  --font-volja: 'Volja', system-ui, sans-serif;
+  --font-kyiv-region: 'Kyiv Region', system-ui, sans-serif;
+  --font-opir: 'Opir', system-ui, sans-serif;
+  --font-mono-biletik: 'Mono Biletik', monospace;
+  --font-refunk: 'Refunk', system-ui, sans-serif;
+  --font-source-code-pro: 'Source Code Pro', ui-monospace, Consolas, monospace;
+}
+
+/* Utility classes for per-paragraph styling in Blogger Post Editor (HTML view) */
+.font-kyivtype-sans    { font-family: var(--font-kyivtype-sans) !important; }
+.font-kyivtype-serif   { font-family: var(--font-kyivtype-serif) !important; }
+.font-kyivtype-titling { font-family: var(--font-kyivtype-titling) !important; }
+.font-e-ukraine-head   { font-family: var(--font-e-ukraine-head) !important; }
+.font-uaf-memory       { font-family: var(--font-uaf-memory) !important; }
+.font-namu             { font-family: var(--font-namu) !important; }
+.font-volja            { font-family: var(--font-volja) !important; }
+.font-kyiv-region      { font-family: var(--font-kyiv-region) !important; }
+.font-opir             { font-family: var(--font-opir) !important; }
+.font-mono-biletik     { font-family: var(--font-mono-biletik) !important; }
+.font-refunk           { font-family: var(--font-refunk) !important; }
+.font-source-code-pro  { font-family: var(--font-source-code-pro) !important; }
