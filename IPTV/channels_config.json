@@ -51,12 +51,116 @@
         "Суспільне СПОРТ": {
           "tvg_ids": ["SuspilneSport.ua"],
           "aliases": ["Suspilne. Sport", "Suspilne Sport", "Суспільне Спорт"],
-          "prefer_proxy": false
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch112/index.m3u8",
+              "name": "Суспільне СПОРТ (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "Divi Sport": {
           "tvg_ids": ["DiviSport.ua"],
           "aliases": ["DiviSport", "Divi Sport"],
           "prefer_proxy": false
+        },
+        "Equalympic": {
+          "tvg_ids": ["Equalympic.ua"],
+          "aliases": ["Equalympic", "Equalympic HD"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Divi Sport",
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch215/index.m3u8",
+              "name": "Equalympic (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
+        },
+        "УПЛ ТБ": {
+          "tvg_ids": ["UPLTV.ua", "UPL.ua"],
+          "aliases": ["УПЛ ТБ", "UPL TV", "UPL.TV"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "MEGOGO СПОРТ": {
+          "tvg_ids": ["MEGOGOSport.ua"],
+          "aliases": ["MEGOGO СПОРТ", "MEGOGO Sport", "Megogo Sport"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "Maincast Sport": {
+          "tvg_ids": ["MaincastSport.ua"],
+          "aliases": ["Maincast Sport"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "Setanta Sports": {
+          "tvg_ids": ["SetantaSports.ua"],
+          "aliases": ["Setanta Sports Ukraine", "Setanta Sports UA"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "Setanta Sports+": {
+          "tvg_ids": ["SetantaSportsPlus.ua"],
+          "aliases": ["Setanta Sports+ Ukraine", "Setanta Sports+ UA"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "XSPORT": {
+          "tvg_ids": ["XSport.ua", "XSPORT.ua"],
+          "aliases": ["XSPORT", "XSport"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "XSPORT+": {
+          "tvg_ids": ["XSportPlus.ua", "XSPORTPlus.ua"],
+          "aliases": ["XSPORT+", "XSport+"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "Sport 1": {
+          "tvg_ids": ["Sport1.ua"],
+          "aliases": ["Sport 1 UA", "Sport 1 Ukraine", "Спорт 1"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
+        },
+        "Sport 2": {
+          "tvg_ids": ["Sport2.ua"],
+          "aliases": ["Sport 2 UA", "Sport 2 Ukraine", "Спорт 2"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Equalympic"
         },
         "FIFA+": {
           "tvg_ids": ["FIFAPlus.uk", "FIFAPlus.us", "FIFAPlus.int"],
