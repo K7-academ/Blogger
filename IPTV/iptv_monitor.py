@@ -1220,6 +1220,53 @@ def replace_button_url_in_html(page_html: str, old_url: str, new_url: str) -> Tu
     return page_html, False
 
 
+def insert_channel_button_in_html(
+    page_html: str,
+    channel_label: str,
+    new_url: str,
+    insert_after_label: Optional[str] = None,
+) -> Tuple[str, bool]:
+    """
+    Акуратно вставляє нову кнопку каналу в контейнер <div id="channelList"> сторінки Blogger
+    (після вказаного каналу insert_after_label або перед закриваючим </div>), не зачіпаючи решту розмітки.
+    """
+    m_list = re.search(
+        r'(<div\b[^>]*\bid=["\']channelList["\'][^>]*>)(.*?)(</div>)',
+        page_html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    if not m_list:
+        return page_html, False
+
+    open_tag, inner_html, close_tag = m_list.group(1), m_list.group(2), m_list.group(3)
+    new_escaped = html.escape(new_url, quote=True)
+    label_escaped = html.escape(channel_label)
+    btn_html = (
+        f'    <button class="channel-btn" onclick="playChannel(this)" '
+        f'data-url="{new_escaped}">{label_escaped}</button>'
+    )
+
+    updated_inner = None
+    if insert_after_label:
+        for target_lbl in (insert_after_label, html.escape(insert_after_label)):
+            m_after = re.search(
+                rf'(<button\b[^>]*>\s*{re.escape(target_lbl)}\s*</button>)',
+                inner_html,
+                flags=re.DOTALL,
+            )
+            if m_after:
+                pos = m_after.end()
+                updated_inner = inner_html[:pos] + "\n" + btn_html + inner_html[pos:]
+                break
+
+    if updated_inner is None:
+        sep = "" if (not inner_html or inner_html.endswith("\n")) else "\n"
+        updated_inner = inner_html + sep + btn_html + "\n"
+
+    updated_html = page_html[: m_list.start()] + open_tag + updated_inner + close_tag + page_html[m_list.end() :]
+    return updated_html, True
+
+
 def process_page(
     page_cfg: dict,
     config: dict,
@@ -1278,10 +1325,12 @@ def process_page(
         "total_channels": len(channels_to_check),
         "working": [],
         "replaced": [],
+        "added": [],
         "broken_no_replacement": [],
     }
 
     channels_cfg = page_cfg.get("channels", {})
+    existing_labels = {label for label, _u in channels_to_check}
     changes_made = 0
 
     for label, current_url in channels_to_check:
@@ -1330,6 +1379,46 @@ def process_page(
             report["broken_no_replacement"].append(
                 {"channel": label, "url": current_url, "reason": reason}
             )
+
+    # Перевіряємо канали з конфігурації, позначені auto_add=true, яких ще немає на сторінці Blogger
+    for cfg_label, ch_cfg in channels_cfg.items():
+        if not ch_cfg.get("auto_add") or cfg_label in existing_labels:
+            continue
+        found = find_replacement_stream(
+            channel_label=cfg_label,
+            channel_cfg=ch_cfg,
+            current_url="",
+            iptv_streams=iptv_streams,
+            config=config,
+        )
+        if found:
+            new_url, src_desc, ver_reason, quality_meta = found
+            updated_html, did_insert = insert_channel_button_in_html(
+                updated_html,
+                channel_label=cfg_label,
+                new_url=new_url,
+                insert_after_label=ch_cfg.get("insert_after"),
+            )
+            if did_insert:
+                changes_made += 1
+                existing_labels.add(cfg_label)
+                report["total_channels"] += 1
+                q_summary = format_quality_summary(quality_meta)
+                w_cnt = quality_meta.get("working_candidates_found", 1)
+                print(f"  [ADDED]    {cfg_label} <- {src_desc} | якість: {q_summary} (обрано найкращий із {w_cnt}) | {new_url}")
+                report["added"].append(
+                    {
+                        "channel": cfg_label,
+                        "url": new_url,
+                        "source": src_desc,
+                        "verify": ver_reason,
+                        "quality": quality_meta,
+                    }
+                )
+            else:
+                print(f"  [WARN]    Знайдено потік для нового каналу '{cfg_label}', але не вдалося вставити кнопку в #channelList")
+        else:
+            print(f"  [PENDING] Новий канал '{cfg_label}' очікує на робочий потік (на сторінку не додано)")
 
     if changes_made > 0:
         if dry_run or service is None:

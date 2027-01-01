@@ -124,6 +124,22 @@
           "aliases": ["Canal Motor", "CANAL MOTOR"],
           "prefer_proxy": true
         },
+        "Перший автомобільний": {
+          "tvg_ids": ["Pershyiavtomobilnyi.ua", "PershyiAvtomobilnyi.ua"],
+          "aliases": ["Перший автомобільний", "Pershyi avtomobilnyi", "Первый автомобильный", "1 Auto"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "CANAL MOTOR",
+          "fallback_urls": [
+            {
+              "url": "https://cdn.telecloud.tv/CH1849/index.m3u8",
+              "name": "Перший автомобільний (576p, Telecloud)",
+              "prefer_proxy": false
+            }
+          ]
+        },
         "Turkmen Sport": {
           "tvg_ids": ["TurkmenistanSport.tm"],
           "aliases": ["Turkmenistan Sport", "Turkmen Sport"],
@@ -144,6 +160,15 @@
           "tvg_ids": ["Rybalka.ua"],
           "aliases": ["Rybalka", "Рибалка"],
           "prefer_proxy": true
+        },
+        "Трофей": {
+          "tvg_ids": ["Trofey.ua"],
+          "aliases": ["Трофей", "Трофей HD", "Trofey", "Trofei"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": false,
+          "auto_add": true,
+          "insert_after": "Рибалка (Prosto TV)"
         }
       }
     },
@@ -218,7 +243,14 @@
           "aliases": ["EU Music"],
           "allowed_files": ["ua.m3u"],
           "strict_match": true,
-          "prefer_proxy": true
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch134/index.m3u8",
+              "name": "EU Music HD (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "MUSIC BOX": {
           "tvg_ids": ["MusicBoxHits.cz", "MusicBoxPolska.pl", "MusicBoxDance.cz"],

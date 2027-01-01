@@ -5,7 +5,7 @@
 ## Структура файлів у репозиторії
 
 - `IPTV/iptv_monitor.py` — основний скрипт перевірки потоків, пошуку й ранжування замін за найкращою якістю зображення (роздільна здатність, бітрейт, частота кадрів, ABR) та оновлення сторінок Blogger.
-- `IPTV/channels_config.json` — конфігурація блогу (`blog_id: 6766332536905408929`), обох сторінок (`page_id`), параметрів перевірки й ранжування (`max_candidates_to_probe`, `candidate_probe_workers`), відповідностей `tvg-id`/синонімів, резервних джерел `fallback_urls` для всіх 64 каналів та списку файлів `streams/*.m3u` (підтримується режим `["ALL"]` для індексації всього каталогу).
+- `IPTV/channels_config.json` — конфігурація блогу (`blog_id: 6766332536905408929`), обох сторінок (`page_id`), параметрів перевірки й ранжування (`max_candidates_to_probe`, `candidate_probe_workers`), відповідностей `tvg-id`/синонімів, резервних джерел `fallback_urls`, автододавання нових каналів (`auto_add`, `insert_after`) для всіх каналів обох сторінок та списку файлів `streams/*.m3u` (підтримується режим `["ALL"]` для індексації всього каталогу).
 - `IPTV/requirements.txt` — залежності Python 3.12+.
 - `IPTV/last_run_report.json` — звіт останнього прогону моніторингу.
 - `.github/workflows/iptv_monitor.yml` — щоденне завдання GitHub Actions (`cron: '17 4 * * *'`, `working-directory: IPTV`).
