@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2027-01-01T14:30:23.711934+00:00",
+  "timestamp_utc": "2027-01-01T14:46:39.387570+00:00",
   "iptv_org_streams_commit": "0e0de12026",
   "streams_indexed": 6127,
   "dry_run": false,
@@ -16,6 +16,10 @@
         {
           "channel": "Divi Sport",
           "url": "https://vcdn.produck.company/out/ngrp:divisport_all/playlist.m3u8"
+        },
+        {
+          "channel": "Equalympic",
+          "url": "https://iptv.prosto.tv/ch215/index.m3u8"
         },
         {
           "channel": "FIFA+",
@@ -70,6 +74,10 @@
           "url": "https://video-proxy.s750083.workers.dev/?url=http://digicom.hls.iptvdc.com/canalmotor/index.m3u8"
         },
         {
+          "channel": "Перший автомобільний",
+          "url": "https://cdn.telecloud.tv/CH1849/index.m3u8"
+        },
+        {
           "channel": "Turkmen Sport",
           "url": "https://video-proxy.s750083.workers.dev/?url=http://217-174-225-146.sslip.io/hls/ch004_720/index.m3u8"
         },
@@ -87,40 +95,7 @@
         }
       ],
       "replaced": [],
-      "added": [
-        {
-          "channel": "Equalympic",
-          "url": "https://iptv.prosto.tv/ch215/index.m3u8",
-          "source": "config_fallback (Equalympic (1080p, Prosto TV))",
-          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 6950 kbps, 25 fps [hls_manifest])",
-          "quality": {
-            "width": 1920,
-            "height": 1080,
-            "bandwidth_kbps": 6950,
-            "frame_rate": 25.0,
-            "is_abr": true,
-            "quality_source": "hls_manifest",
-            "candidates_evaluated": 1,
-            "working_candidates_found": 1
-          }
-        },
-        {
-          "channel": "Перший автомобільний",
-          "url": "https://cdn.telecloud.tv/CH1849/index.m3u8",
-          "source": "config_fallback (Перший автомобільний (576p, Telecloud))",
-          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 600 kbps, 60 fps [hls_manifest])",
-          "quality": {
-            "width": 1920,
-            "height": 1080,
-            "bandwidth_kbps": 600,
-            "frame_rate": 60.0,
-            "is_abr": true,
-            "quality_source": "hls_manifest",
-            "candidates_evaluated": 1,
-            "working_candidates_found": 1
-          }
-        }
-      ],
+      "added": [],
       "broken_no_replacement": [
         {
           "channel": "Суспільне СПОРТ",
@@ -153,6 +128,10 @@
         {
           "channel": "НАШЕ_music",
           "url": "https://video-proxy.s750083.workers.dev/?url=https://cdn15.live-tv.cloud/ua_infinitas_tv/nashemus-abr/playlist.m3u8"
+        },
+        {
+          "channel": "EU music HD",
+          "url": "https://iptv.prosto.tv/ch134/index.m3u8"
         },
         {
           "channel": "MUSIC BOX",
@@ -279,6 +258,10 @@
           "url": "https://dbmtv.vedge.infomaniak.com/livecast/dbmtv/playlist.m3u8"
         },
         {
+          "channel": "VEVO_ROCK",
+          "url": "https://cc-p7tiuav528zx0.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-p7tiuav528zx0/mt/rsu/v1/channel/AYLWITBHhzwy6Fp9qA8IsA-V2/index.m3u8"
+        },
+        {
           "channel": "ROCK_TV",
           "url": "https://tv.broadcasting.ro/rocktv/85c83a80-4f71-4f2d-a8d6-43f676896bcb.m3u8"
         },
@@ -291,44 +274,7 @@
           "url": "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-aymdlk6wg6qsy.m3u8"
         }
       ],
-      "replaced": [
-        {
-          "channel": "EU music HD",
-          "old_url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/261/index.m3u8",
-          "new_url": "https://iptv.prosto.tv/ch134/index.m3u8",
-          "source": "config_fallback (EU Music HD (1080p, Prosto TV))",
-          "reason_old_failed": "Master HTTP 403",
-          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 7270 kbps, 25 fps [hls_manifest])",
-          "quality": {
-            "width": 1920,
-            "height": 1080,
-            "bandwidth_kbps": 7270,
-            "frame_rate": 25.0,
-            "is_abr": true,
-            "quality_source": "hls_manifest",
-            "candidates_evaluated": 1,
-            "working_candidates_found": 1
-          }
-        },
-        {
-          "channel": "VEVO_ROCK",
-          "old_url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=https://jmp2.uk/plu-61d4b38226b8a50007fe03a6.m3u8",
-          "new_url": "https://cc-p7tiuav528zx0.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-p7tiuav528zx0/mt/rsu/v1/channel/AYLWITBHhzwy6Fp9qA8IsA-V2/index.m3u8",
-          "source": "config_fallback (Vevo Rock AU (1080p, Samsung TV Plus))",
-          "reason_old_failed": "Master HTTP 429",
-          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 8400 kbps, 30 fps [hls_manifest])",
-          "quality": {
-            "width": 1920,
-            "height": 1080,
-            "bandwidth_kbps": 8400,
-            "frame_rate": 30.0,
-            "is_abr": true,
-            "quality_source": "hls_manifest",
-            "candidates_evaluated": 2,
-            "working_candidates_found": 2
-          }
-        }
-      ],
+      "replaced": [],
       "added": [],
       "broken_no_replacement": [
         {
