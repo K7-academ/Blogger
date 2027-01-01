@@ -158,14 +158,28 @@
           "aliases": ["M2", "M2 Ukraine"],
           "allowed_files": ["ua.m3u"],
           "strict_match": true,
-          "prefer_proxy": true
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch123/index.m3u8",
+              "name": "M2 HD (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "M1 HD": {
           "tvg_ids": ["M1.ua"],
           "aliases": ["M1", "M1 Ukraine"],
           "allowed_files": ["ua.m3u"],
           "strict_match": true,
-          "prefer_proxy": true
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch122/index.m3u8",
+              "name": "M1 HD (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "Mузвар": {
           "tvg_ids": ["Muzvar.ua"],
@@ -184,7 +198,14 @@
           "aliases": ["UA Music"],
           "allowed_files": ["ua.m3u"],
           "strict_match": true,
-          "prefer_proxy": true
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch133/index.m3u8",
+              "name": "UA Music HD (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "НАШЕ_music": {
           "tvg_ids": ["NASHEMusic.ua"],
@@ -221,7 +242,14 @@
           "aliases": ["4ever Music", "4Ever Music"],
           "allowed_files": ["ua.m3u"],
           "strict_match": true,
-          "prefer_proxy": true
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://iptv.prosto.tv/ch132/index.m3u8",
+              "name": "4ever Music HD (1080p, Prosto TV)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "POWER Dance": {
           "tvg_ids": ["PowerDance.tr"],
@@ -263,7 +291,19 @@
           "tvg_ids": ["XITEHits.nl", "XITE.nl"],
           "aliases": ["XITE Hits", "XITE"],
           "strict_match": true,
-          "prefer_proxy": false
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01243-xitenetworksint-xitehitsnl-samsungnl/playlist.m3u8",
+              "name": "XITE Hits NL (1080p, Samsung TV Plus)",
+              "prefer_proxy": false
+            },
+            {
+              "url": "https://d1tv319beetxim.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wtuzbb5c78yuk/XITE_Hits.m3u8",
+              "name": "XITE Hits CA (1080p, Samsung TV Plus)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "VEVO_POP": {
           "tvg_ids": ["VevoPop.us", "VevoPop.uk"],
@@ -375,7 +415,19 @@
         "VEVO_ROCK": {
           "tvg_ids": ["VevoRock.us"],
           "aliases": ["Vevo Rock"],
-          "prefer_proxy": false
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://cc-p7tiuav528zx0.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-p7tiuav528zx0/mt/rsu/v1/channel/AYLWITBHhzwy6Fp9qA8IsA-V2/index.m3u8",
+              "name": "Vevo Rock AU (1080p, Samsung TV Plus)",
+              "prefer_proxy": false
+            },
+            {
+              "url": "https://cc-m6zt94tqocf2c.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m6zt94tqocf2c/mt/rsu/v1/channel/AYLWITBHhzwy6Fp9qA8IsA-V2/index.m3u8",
+              "name": "Vevo Rock NZ (1080p, Samsung TV Plus)",
+              "prefer_proxy": false
+            }
+          ]
         },
         "ROCK_TV": {
           "tvg_ids": ["RockTV.ro"],
@@ -389,8 +441,20 @@
         },
         "XITE_Rock_On": {
           "tvg_ids": ["XITERockOn.us", "XITERock.nl"],
-          "aliases": ["XITE Rock On"],
-          "prefer_proxy": false
+          "aliases": ["XITE Rock On", "XITE Rock x Metal"],
+          "prefer_proxy": false,
+          "fallback_urls": [
+            {
+              "url": "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-aymdlk6wg6qsy.m3u8",
+              "name": "XITE Rock x Metal US (1080p, Samsung TV Plus)",
+              "prefer_proxy": false
+            },
+            {
+              "url": "https://jmp2.uk/plu-623a1b5188ecdc0007c9ef5a.m3u8",
+              "name": "XITE Rock x Metal (Pluto TV)",
+              "prefer_proxy": true
+            }
+          ]
         }
       }
     }

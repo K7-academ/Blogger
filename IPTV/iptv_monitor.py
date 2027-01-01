@@ -984,6 +984,50 @@ def find_replacement_stream(
     probe_workers = max(1, min(5, int(config.get("candidate_probe_workers", 5))))
     current_norm = unquote(current_url)
 
+    # Додаємо заздалегідь перевірені резервні потоки з конфігурації каналу (fallback_urls)
+    for idx, fb in enumerate(channel_cfg.get("fallback_urls", []), start=1):
+        if isinstance(fb, str):
+            fb_url = fb.strip()
+            fb_name = f"{channel_label} (fallback #{idx})"
+            fb_ua = ""
+            fb_prefer_proxy = None
+        elif isinstance(fb, dict):
+            fb_url = (fb.get("url") or "").strip()
+            fb_name = (fb.get("name") or f"{channel_label} (fallback #{idx})").strip()
+            fb_ua = (fb.get("ua") or "").strip()
+            fb_prefer_proxy = fb.get("prefer_proxy")
+        else:
+            continue
+
+        if not (fb_url.startswith("http://") or fb_url.startswith("https://")):
+            continue
+        if fb_url in seen_raw:
+            continue
+
+        fb_meta_h, fb_meta_w = extract_metadata_quality(fb_name)
+        seen_raw.add(fb_url)
+        matched_candidates.append(
+            {
+                "stream": {
+                    "file": "config_fallback",
+                    "name": fb_name,
+                    "norm_name": normalize_key(fb_name),
+                    "tvg_id": "",
+                    "tvg_base": "",
+                    "ua": fb_ua,
+                    "url": fb_url,
+                },
+                "match_score": 100,
+                "is_exact": 1,
+                "meta_height": fb_meta_h,
+                "meta_width": fb_meta_w,
+                "not_geo_blocked": 1,
+                "not_not247": 1,
+                "is_https": 1 if fb_url.startswith("https://") else 0,
+                "prefer_proxy_override": fb_prefer_proxy,
+            }
+        )
+
     # Якщо поточний прямий URL не проксійований і відсутній серед кандидатів iptv-org,
     # додаємо його проксіювання через Worker як кандидата (рятує від Referer/CORS-блокування)
     if (
@@ -1033,11 +1077,16 @@ def find_replacement_stream(
 
     def _probe_candidate(cand: dict) -> Optional[dict]:
         st = cand["stream"]
+        cand_prefer_proxy = (
+            bool(cand["prefer_proxy_override"])
+            if cand.get("prefer_proxy_override") is not None
+            else prefer_proxy
+        )
         browser_urls = build_candidate_browser_urls(
             raw_url=st["url"],
             worker_proxy=worker_proxy,
             custom_ua=st.get("ua", ""),
-            prefer_proxy=prefer_proxy,
+            prefer_proxy=cand_prefer_proxy,
         )
         for cand_url in browser_urls:
             if cand_url == current_url or unquote(cand_url) == current_norm:
