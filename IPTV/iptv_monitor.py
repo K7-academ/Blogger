@@ -577,7 +577,14 @@ def verify_hls_url_detailed(
         return False, "Непідтримуваний протокол", empty_quality
 
     session = requests.Session()
-    session.headers.update({"User-Agent": DEFAULT_BROWSER_UA, "Origin": blog_origin})
+    referer = blog_origin.rstrip("/") + "/"
+    session.headers.update(
+        {
+            "User-Agent": DEFAULT_BROWSER_UA,
+            "Origin": blog_origin,
+            "Referer": referer,
+        }
+    )
 
     def _verify_media_segment(seg_url: str, seg_duration: float) -> Tuple[bool, str, dict]:
         r3 = session.get(seg_url, timeout=timeout, stream=True)
@@ -968,6 +975,45 @@ def find_replacement_stream(
                 }
             )
 
+    worker_proxy = config["worker_proxy"]
+    proxy_base = worker_proxy.rstrip("/") + "/"
+    blog_origin = config["blog_origin"]
+    timeout = int(config.get("request_timeout_sec", 8))
+    prefer_proxy = bool(channel_cfg.get("prefer_proxy", False))
+    max_probe = max(1, int(config.get("max_candidates_to_probe", 12)))
+    probe_workers = max(1, min(5, int(config.get("candidate_probe_workers", 5))))
+    current_norm = unquote(current_url)
+
+    # Якщо поточний прямий URL не проксійований і відсутній серед кандидатів iptv-org,
+    # додаємо його проксіювання через Worker як кандидата (рятує від Referer/CORS-блокування)
+    if (
+        current_url.startswith(("http://", "https://"))
+        and not current_url.startswith(proxy_base)
+        and current_url not in seen_raw
+    ):
+        cur_meta_h, cur_meta_w = extract_metadata_quality(channel_label)
+        seen_raw.add(current_url)
+        matched_candidates.append(
+            {
+                "stream": {
+                    "file": "current_stream_proxy",
+                    "name": f"{channel_label} (Worker proxy)",
+                    "norm_name": normalize_key(channel_label),
+                    "tvg_id": "",
+                    "tvg_base": "",
+                    "ua": "",
+                    "url": current_url,
+                },
+                "match_score": 100,
+                "is_exact": 1,
+                "meta_height": cur_meta_h,
+                "meta_width": cur_meta_w,
+                "not_geo_blocked": 1,
+                "not_not247": 1,
+                "is_https": 1 if current_url.startswith("https://") else 0,
+            }
+        )
+
     if not matched_candidates:
         return None
 
@@ -984,15 +1030,6 @@ def find_replacement_stream(
         ),
         reverse=True,
     )
-
-    worker_proxy = config["worker_proxy"]
-    proxy_base = worker_proxy.rstrip("/") + "/"
-    blog_origin = config["blog_origin"]
-    timeout = int(config.get("request_timeout_sec", 8))
-    prefer_proxy = bool(channel_cfg.get("prefer_proxy", False))
-    max_probe = max(1, int(config.get("max_candidates_to_probe", 12)))
-    probe_workers = max(1, min(5, int(config.get("candidate_probe_workers", 5))))
-    current_norm = unquote(current_url)
 
     def _probe_candidate(cand: dict) -> Optional[dict]:
         st = cand["stream"]

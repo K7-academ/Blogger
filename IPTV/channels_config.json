@@ -241,7 +241,7 @@
         "TRACE_Hits_UK": {
           "tvg_ids": ["TraceHits.uk", "TraceHits.fr"],
           "aliases": ["Trace Hits", "Trace Hits UK"],
-          "prefer_proxy": false
+          "prefer_proxy": true
         },
         "TRACE_URBAN": {
           "tvg_ids": ["TraceUrban.fr", "TraceUrban.uk"],
