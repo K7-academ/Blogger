@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2027-01-01T12:51:19.880533+00:00",
+  "timestamp_utc": "2027-01-01T13:19:32.156011+00:00",
   "iptv_org_streams_commit": "0e0de12026",
   "streams_indexed": 6127,
   "dry_run": false,
@@ -82,17 +82,31 @@
           "url": "https://video-proxy.s750083.workers.dev/?url=http://iptv.prosto.tv:7000/ch344/video.m3u8"
         }
       ],
-      "replaced": [],
+      "replaced": [
+        {
+          "channel": "Sports Grid",
+          "old_url": "https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8",
+          "new_url": "https://video-proxy.s750083.workers.dev/?url=https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8",
+          "source": "current_stream_proxy (Sports Grid (Worker proxy))",
+          "reason_old_failed": "Немає CORS на сегменті (ACAO='')",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 4507 kbps [mpegts_sps])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 4507,
+            "frame_rate": 0.0,
+            "is_abr": false,
+            "quality_source": "mpegts_sps",
+            "candidates_evaluated": 1,
+            "working_candidates_found": 1
+          }
+        }
+      ],
       "broken_no_replacement": [
         {
           "channel": "Суспільне СПОРТ",
           "url": "https://cdn15.live-tv.cloud/suspilne/sport-abr/playlist.m3u8",
           "reason": "Master HTTP 403"
-        },
-        {
-          "channel": "Sports Grid",
-          "url": "https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8",
-          "reason": "Немає CORS на master (ACAO='')"
         }
       ]
     },
@@ -110,6 +124,10 @@
           "url": "https://video-proxy.s750083.workers.dev/?url=https://cdn15.live-tv.cloud/ua_infinitas_tv/nashemus-abr/playlist.m3u8"
         },
         {
+          "channel": "MUSIC BOX",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://88-212-15-50.sslip.io/live/mb_dance/index.m3u8"
+        },
+        {
           "channel": "Happy_Radio TV",
           "url": "https://tv.mediacp.eu:8081/happyradio/index.m3u8"
         },
@@ -124,10 +142,6 @@
         {
           "channel": "totalmusic_Dance",
           "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8"
-        },
-        {
-          "channel": "TRACE_Hits_UK",
-          "url": "https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8"
         },
         {
           "channel": "TRACE_URBAN",
@@ -232,12 +246,22 @@
       ],
       "replaced": [
         {
-          "channel": "MUSIC BOX",
-          "old_url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=http://nat-88-212-15-19.antik.sk/live/mb_hits/index.m3u8",
-          "new_url": "https://video-proxy.s750083.workers.dev/?url=http://88-212-15-50.sslip.io/live/mb_dance/index.m3u8",
-          "source": "cz.m3u (Music Box Dance)",
-          "reason_old_failed": "Master HTTP 503",
-          "verify": "OK (HLS + сегмент 200 + CORS)"
+          "channel": "TRACE_Hits_UK",
+          "old_url": "https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8",
+          "new_url": "https://video-proxy.s750083.workers.dev/?url=https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8",
+          "source": "current_stream_proxy (TRACE_Hits_UK (Worker proxy))",
+          "reason_old_failed": "Master HTTP 403",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1280x720, 2048 kbps [hls_manifest])",
+          "quality": {
+            "width": 1280,
+            "height": 720,
+            "bandwidth_kbps": 2048,
+            "frame_rate": 0.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 1,
+            "working_candidates_found": 1
+          }
         }
       ],
       "broken_no_replacement": [
