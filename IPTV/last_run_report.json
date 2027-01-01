@@ -1,0 +1,303 @@
+{
+  "timestamp_utc": "2027-01-01T12:18:02.134895+00:00",
+  "iptv_org_streams_commit": "0e0de12026",
+  "streams_indexed": 6127,
+  "dry_run": true,
+  "pages": [
+    {
+      "page_name": "LIVE SPORT",
+      "page_id": "7471903491880092028",
+      "total_channels": 20,
+      "working": [
+        {
+          "channel": "Eurosport 1 HD",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18&url=http://178-134-1-158.sslip.io:8081/eurosport/index.m3u8"
+        },
+        {
+          "channel": "Суспільне СПОРТ",
+          "url": "https://cdn15.live-tv.cloud/suspilne/sport-abr/playlist.m3u8"
+        },
+        {
+          "channel": "Divi Sport",
+          "url": "https://vcdn.produck.company/out/ngrp:divisport_all/playlist.m3u8"
+        },
+        {
+          "channel": "FIFA+",
+          "url": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8"
+        },
+        {
+          "channel": "Real Madrid TV",
+          "url": "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8"
+        },
+        {
+          "channel": "Red Bull TV",
+          "url": "https://1a3566cb46914c5499fbc86fbc4ac87e.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-932-WORBUKENFAST-WHALETVPLUS/932/whaletvplus/hls/master/playlist.m3u8"
+        },
+        {
+          "channel": "Rally TV",
+          "url": "https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8"
+        },
+        {
+          "channel": "Tennis Channel",
+          "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8"
+        },
+        {
+          "channel": "Swerve Combat",
+          "url": "https://linear-253.frequency.stream/mt/roku/253/hls/master/playlist.m3u8"
+        },
+        {
+          "channel": "FUEL TV",
+          "url": "https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8"
+        },
+        {
+          "channel": "World of Freesports",
+          "url": "https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8"
+        },
+        {
+          "channel": "Unbeaten",
+          "url": "https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8"
+        },
+        {
+          "channel": "Bein EXTRAS",
+          "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8"
+        },
+        {
+          "channel": "Sports Grid",
+          "url": "https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8"
+        },
+        {
+          "channel": "Motor sport revue HD",
+          "url": "https://stream.polar.cz/vctv/vctvlive-1/playlist.m3u8"
+        },
+        {
+          "channel": "CANAL MOTOR",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://digicom.hls.iptvdc.com/canalmotor/index.m3u8"
+        },
+        {
+          "channel": "Turkmen Sport",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://217-174-225-146.sslip.io/hls/ch004_720/index.m3u8"
+        },
+        {
+          "channel": "X-Stream",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://iptv.prosto.tv:7000/ch313/video.m3u8?secret=cledwwov"
+        },
+        {
+          "channel": "Рибалка HD",
+          "url": "https://dash2.antik.sk/live/test_rybalka_tv_atktv/playlist.m3u8"
+        },
+        {
+          "channel": "Рибалка (Prosto TV)",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://iptv.prosto.tv:7000/ch344/video.m3u8"
+        }
+      ],
+      "replaced": [],
+      "broken_no_replacement": []
+    },
+    {
+      "page_name": "LIVE MUSIC",
+      "page_id": "6628897096866270302",
+      "total_channels": 44,
+      "working": [
+        {
+          "channel": "Mузвар",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://cdn15.live-tv.cloud/ua_infinitas_tv/muzvar-abr/playlist.m3u8"
+        },
+        {
+          "channel": "НАШЕ_music",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://cdn15.live-tv.cloud/ua_infinitas_tv/nashemus-abr/playlist.m3u8"
+        },
+        {
+          "channel": "Happy_Radio TV",
+          "url": "https://tv.mediacp.eu:8081/happyradio/index.m3u8"
+        },
+        {
+          "channel": "POWER Dance",
+          "url": "https://listen.powerapp.com.tr/dance/dance.smil/playlist.m3u8"
+        },
+        {
+          "channel": "POWER_LOVE",
+          "url": "https://livetv.powerapp.com.tr/plove/love.smil/playlist.m3u8"
+        },
+        {
+          "channel": "totalmusic_Dance",
+          "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8"
+        },
+        {
+          "channel": "TRACE_Hits_UK",
+          "url": "https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8"
+        },
+        {
+          "channel": "TRACE_URBAN",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8"
+        },
+        {
+          "channel": "M2o",
+          "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8"
+        },
+        {
+          "channel": "v2beat",
+          "url": "https://abr.de1se01.v2beat.live/playlist.m3u8"
+        },
+        {
+          "channel": "VEVO_POP",
+          "url": "https://amg00056-amg00056c9-rakuten-fr-3243.playouts.now.amagi.tv/playlist/amg00056-vevotvfast-vevopopfr-rakutenfr/playlist.m3u8"
+        },
+        {
+          "channel": "VEVO_2K",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://jmp2.uk/plu-5fd7bca3e0a4ee0007a38e8c.m3u8"
+        },
+        {
+          "channel": "VEVO_90+00",
+          "url": "https://d1cj21il6keqa2.cloudfront.net/playlist.m3u8"
+        },
+        {
+          "channel": "VEVO_Hip-Hop+RnB",
+          "url": "https://amg00056-amg00056c26-rakuten-uk-3236.playouts.now.amagi.tv/playlist.m3u8"
+        },
+        {
+          "channel": "MTV_Biggest_POP",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=https://jmp2.uk/plu-65410176770cf1000866bf31.m3u8"
+        },
+        {
+          "channel": "MTV_Rock's",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://jmp2.uk/plu-66a01e07d2d50d0008100d6a.m3u8"
+        },
+        {
+          "channel": "MTV_Yo!",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=https://jmp2.uk/plu-654102ed770cf1000866c307.m3u8"
+        },
+        {
+          "channel": "MTV_Classic",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://jmp2.uk/plu-66a01dcb8561260008b0a41d.m3u8"
+        },
+        {
+          "channel": "Q_Music",
+          "url": "https://stream.qmusic.nl/qmusic/videohls.m3u8"
+        },
+        {
+          "channel": "AfroBeats",
+          "url": "https://stream.ecable.tv/afrobeats/index.m3u8"
+        },
+        {
+          "channel": "Deluxe_Dance",
+          "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8"
+        },
+        {
+          "channel": "KissTV",
+          "url": "https://tv.broadcasting.ro/kisstv/a629c031-2170-4ee9-a36d-87a891aa3131.m3u8"
+        },
+        {
+          "channel": "NRG91FM",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18&url=http://tv.nrg91.gr:1935/onweb/live/master.m3u8"
+        },
+        {
+          "channel": "ImpactTV_Dance",
+          "url": "https://online.tvimpact.live/hls/dancetv.m3u8"
+        },
+        {
+          "channel": "Óčko_Star",
+          "url": "https://ocko-live.ssl.cdn.cra.cz/channels/ocko_gold/playlist.m3u8"
+        },
+        {
+          "channel": "Oxygenmusic",
+          "url": "https://oxygenmusic.hu:2443/hls/oxygenmusic.m3u8"
+        },
+        {
+          "channel": "Deejay_TV",
+          "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8"
+        },
+        {
+          "channel": "Radio_KISS_KISS",
+          "url": "https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8"
+        },
+        {
+          "channel": "DBM",
+          "url": "https://dbmtv.vedge.infomaniak.com/livecast/dbmtv/playlist.m3u8"
+        },
+        {
+          "channel": "ROCK_TV",
+          "url": "https://tv.broadcasting.ro/rocktv/85c83a80-4f71-4f2d-a8d6-43f676896bcb.m3u8"
+        },
+        {
+          "channel": "NOW_ROCK",
+          "url": "https://lightning-now90s-samsungse.amagi.tv/playlist.m3u8"
+        }
+      ],
+      "replaced": [
+        {
+          "channel": "MUSIC BOX",
+          "old_url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=http://nat-88-212-15-19.antik.sk/live/mb_hits/index.m3u8",
+          "new_url": "https://video-proxy.s750083.workers.dev/?url=http://88-212-15-50.sslip.io/live/mb_dance/index.m3u8",
+          "source": "cz.m3u (Music Box Dance)",
+          "reason_old_failed": "Master HTTP 503",
+          "verify": "OK (HLS + сегмент 200 + CORS)"
+        },
+        {
+          "channel": "Kronehit",
+          "old_url": "https://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b1628000.m3u8",
+          "new_url": "https://bitcdn-kronehit.bitmovin.com/v2/hls/playlist.m3u8",
+          "source": "at.m3u (Kronehit (1080p))",
+          "reason_old_failed": "Сегмент HTTP 404 (0 Б)",
+          "verify": "OK (HLS + сегмент 200 + CORS)"
+        }
+      ],
+      "broken_no_replacement": [
+        {
+          "channel": "M2 HD",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/330/index.m3u8",
+          "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "M1 HD",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/218/index.m3u8",
+          "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "MEGOGO LIVE",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18&url=https://ext.cdn.nashnet.tv/228.0.2.214/index.m3u8",
+          "reason": "Master HTTP 404"
+        },
+        {
+          "channel": "UA music HD",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/281/index.m3u8",
+          "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "EU music HD",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/261/index.m3u8",
+          "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "InRating",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18&url=http://stream.mcquack.net/147/index.m3u8",
+          "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "4_Ever",
+          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/257/index.m3u8",
+          "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "XITE",
+          "url": "https://d726x48n2pd5h.cloudfront.net/XITE_Hits.m3u8",
+          "reason": "Помилка мережі: HTTPSConnectionPool(host='d726x48n2pd5h.cloudfront.net', port=443): Max retries "
+        },
+        {
+          "channel": "MOOZ_Dance",
+          "url": "https://rtmp.digitalbroadcast.ro/moozdance/moozdance.m3u8",
+          "reason": "Помилка мережі: HTTPSConnectionPool(host='rtmp.digitalbroadcast.ro', port=443): Max retries exce"
+        },
+        {
+          "channel": "VEVO_ROCK",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=https://jmp2.uk/plu-61d4b38226b8a50007fe03a6.m3u8",
+          "reason": "Master HTTP 429"
+        },
+        {
+          "channel": "XITE_Rock_On",
+          "url": "https://d198ro05q94rc4.cloudfront.net/XITE_Rock_On.m3u8",
+          "reason": "Помилка мережі: HTTPSConnectionPool(host='d198ro05q94rc4.cloudfront.net', port=443): Max retries"
+        }
+      ]
+    }
+  ]
+}

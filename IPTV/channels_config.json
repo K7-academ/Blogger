@@ -1,0 +1,396 @@
+{
+  "blog_id": "6766332536905408929",
+  "blog_origin": "https://iptv-in-ukraine.blogspot.com",
+  "worker_proxy": "https://video-proxy.s750083.workers.dev/",
+  "iptv_org_repo": "iptv-org/iptv",
+  "iptv_org_branch": "master",
+  "streams_files": [
+    "ua.m3u",
+    "at.m3u",
+    "us.m3u",
+    "uk.m3u",
+    "es.m3u",
+    "cz.m3u",
+    "no.m3u",
+    "tm.m3u",
+    "de.m3u",
+    "nl.m3u",
+    "au.m3u",
+    "pl.m3u",
+    "in.m3u",
+    "fr.m3u",
+    "pt.m3u",
+    "it.m3u",
+    "ro.m3u",
+    "tr.m3u",
+    "gr.m3u",
+    "hu.m3u",
+    "se.m3u",
+    "sk.m3u",
+    "ca.m3u",
+    "ch.m3u",
+    "be.m3u"
+  ],
+  "request_timeout_sec": 8,
+  "retries_before_replace": 2,
+  "max_workers": 10,
+  "pages": [
+    {
+      "name": "LIVE SPORT",
+      "page_id": "7471903491880092028",
+      "public_url": "https://iptv-in-ukraine.blogspot.com/p/live-football.html",
+      "button_selector": "#channelList button[data-url]",
+      "channels": {
+        "Eurosport 1 HD": {
+          "tvg_ids": ["Eurosport1.fr", "Eurosport1.pl", "Eurosport1.de", "Eurosport1.uk"],
+          "aliases": ["Eurosport 1", "Eurosport1 HD", "Eurosport 1 HD"],
+          "prefer_proxy": true
+        },
+        "Суспільне СПОРТ": {
+          "tvg_ids": ["SuspilneSport.ua"],
+          "aliases": ["Suspilne. Sport", "Suspilne Sport", "Суспільне Спорт"],
+          "prefer_proxy": false
+        },
+        "Divi Sport": {
+          "tvg_ids": ["DiviSport.ua"],
+          "aliases": ["DiviSport", "Divi Sport"],
+          "prefer_proxy": false
+        },
+        "FIFA+": {
+          "tvg_ids": ["FIFAPlus.uk", "FIFAPlus.us", "FIFAPlus.int"],
+          "aliases": ["FIFA+", "FIFA+ United States", "FIFA Plus"],
+          "prefer_proxy": false
+        },
+        "Real Madrid TV": {
+          "tvg_ids": ["RealMadridTV.es"],
+          "aliases": ["Real Madrid TV", "Real Madrid"],
+          "prefer_proxy": false
+        },
+        "Red Bull TV": {
+          "tvg_ids": ["RedBullTV.at"],
+          "aliases": ["Red Bull TV", "Red Bull TV UK", "Red Bull TV US", "Red Bull TV AU"],
+          "prefer_proxy": false
+        },
+        "Rally TV": {
+          "tvg_ids": ["RallyTV.us", "RallyTV.de", "RallyTV.int"],
+          "aliases": ["Rally TV", "WRC Rally TV"],
+          "prefer_proxy": false
+        },
+        "Tennis Channel": {
+          "tvg_ids": ["TennisChannel.us", "TennisChannel.nl", "TennisChannel.de"],
+          "aliases": ["Tennis Channel", "Tennis Channel 2"],
+          "prefer_proxy": false
+        },
+        "Swerve Combat": {
+          "tvg_ids": ["SwerveCombat.us"],
+          "aliases": ["Swerve Combat"],
+          "prefer_proxy": false
+        },
+        "FUEL TV": {
+          "tvg_ids": ["FUELTV.pt", "FuelTV.au", "FuelTV.us"],
+          "aliases": ["FUEL TV", "FUEL TV AU"],
+          "prefer_proxy": false
+        },
+        "World of Freesports": {
+          "tvg_ids": ["WorldofFreesports.de", "WorldOfFreesports.de"],
+          "aliases": ["World of Freesports"],
+          "prefer_proxy": false
+        },
+        "Unbeaten": {
+          "tvg_ids": ["Unbeaten.us", "Unbeaten.au"],
+          "aliases": ["Unbeaten", "UNBEATEN"],
+          "prefer_proxy": false
+        },
+        "Bein EXTRAS": {
+          "tvg_ids": ["beINSPORTSXTRA.us", "beINSportsXTRAenEspanol.us"],
+          "aliases": ["beIN SPORTS XTRA", "beIN Sports XTRA en Espanol", "Bein EXTRAS"],
+          "prefer_proxy": false
+        },
+        "Sports Grid": {
+          "tvg_ids": ["SportsGrid.us"],
+          "aliases": ["SportsGrid", "Sports Grid"],
+          "prefer_proxy": false
+        },
+        "Motor sport revue HD": {
+          "tvg_ids": ["MotorsportRevue.cz", "VCTV.cz"],
+          "aliases": ["Motor sport revue", "Motorsport Revue"],
+          "strict_match": true,
+          "prefer_proxy": false
+        },
+        "CANAL MOTOR": {
+          "tvg_ids": ["CanalMotor.no"],
+          "aliases": ["Canal Motor", "CANAL MOTOR"],
+          "prefer_proxy": true
+        },
+        "Turkmen Sport": {
+          "tvg_ids": ["TurkmenistanSport.tm"],
+          "aliases": ["Turkmenistan Sport", "Turkmen Sport"],
+          "prefer_proxy": true
+        },
+        "X-Stream": {
+          "tvg_ids": ["XStream.ua"],
+          "aliases": ["X-Stream"],
+          "strict_match": true,
+          "prefer_proxy": true
+        },
+        "Рибалка HD": {
+          "tvg_ids": ["Rybalka.ua"],
+          "aliases": ["Rybalka", "Рибалка", "Рибалка ТВ"],
+          "prefer_proxy": false
+        },
+        "Рибалка (Prosto TV)": {
+          "tvg_ids": ["Rybalka.ua"],
+          "aliases": ["Rybalka", "Рибалка"],
+          "prefer_proxy": true
+        }
+      }
+    },
+    {
+      "name": "LIVE MUSIC",
+      "page_id": "6628897096866270302",
+      "public_url": "https://iptv-in-ukraine.blogspot.com/p/live-iptv.html",
+      "button_selector": "#channelList button[data-url]",
+      "channels": {
+        "M2 HD": {
+          "tvg_ids": ["M2.ua"],
+          "aliases": ["M2", "M2 Ukraine"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": true
+        },
+        "M1 HD": {
+          "tvg_ids": ["M1.ua"],
+          "aliases": ["M1", "M1 Ukraine"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": true
+        },
+        "Mузвар": {
+          "tvg_ids": ["Muzvar.ua"],
+          "aliases": ["Muzvar", "Музвар"],
+          "allowed_files": ["ua.m3u"],
+          "prefer_proxy": true
+        },
+        "MEGOGO LIVE": {
+          "tvg_ids": ["MegogoMusic.ua", "MegogoLive.ua"],
+          "aliases": ["Megogo Music", "MEGOGO LIVE"],
+          "allowed_files": ["ua.m3u"],
+          "prefer_proxy": true
+        },
+        "UA music HD": {
+          "tvg_ids": ["UAMusic.ua"],
+          "aliases": ["UA Music"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": true
+        },
+        "НАШЕ_music": {
+          "tvg_ids": ["NASHEMusic.ua"],
+          "aliases": ["NASHE Music", "Наше Music"],
+          "allowed_files": ["ua.m3u"],
+          "prefer_proxy": true
+        },
+        "EU music HD": {
+          "tvg_ids": ["EUMusic.ua"],
+          "aliases": ["EU Music"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": true
+        },
+        "MUSIC BOX": {
+          "tvg_ids": ["MusicBoxHits.cz", "MusicBoxPolska.pl", "MusicBoxDance.cz"],
+          "aliases": ["Music Box Hits", "Music Box Polska Ukraine", "Music Box"],
+          "prefer_proxy": true
+        },
+        "InRating": {
+          "tvg_ids": ["InRating.ua"],
+          "aliases": ["InRating"],
+          "allowed_files": ["ua.m3u"],
+          "prefer_proxy": true
+        },
+        "Happy_Radio TV": {
+          "tvg_ids": ["HappyRadioTV.ua"],
+          "aliases": ["Happy Radio TV", "Happy Radio"],
+          "allowed_files": ["ua.m3u"],
+          "prefer_proxy": false
+        },
+        "4_Ever": {
+          "tvg_ids": ["4everMusic.ua"],
+          "aliases": ["4ever Music", "4Ever Music"],
+          "allowed_files": ["ua.m3u"],
+          "strict_match": true,
+          "prefer_proxy": true
+        },
+        "POWER Dance": {
+          "tvg_ids": ["PowerDance.tr"],
+          "aliases": ["Power Dance"],
+          "prefer_proxy": false
+        },
+        "POWER_LOVE": {
+          "tvg_ids": ["PowerLove.tr"],
+          "aliases": ["Power Love"],
+          "prefer_proxy": false
+        },
+        "totalmusic_Dance": {
+          "tvg_ids": ["Totalmusic.uk"],
+          "aliases": ["Totalmusic Dance", "Totalmusic"],
+          "prefer_proxy": false
+        },
+        "TRACE_Hits_UK": {
+          "tvg_ids": ["TraceHits.uk", "TraceHits.fr"],
+          "aliases": ["Trace Hits", "Trace Hits UK"],
+          "prefer_proxy": false
+        },
+        "TRACE_URBAN": {
+          "tvg_ids": ["TraceUrban.fr", "TraceUrban.uk"],
+          "aliases": ["Trace Urban"],
+          "prefer_proxy": true
+        },
+        "M2o": {
+          "tvg_ids": ["m2oTV.it"],
+          "aliases": ["m2o TV", "m2o"],
+          "strict_match": true,
+          "prefer_proxy": false
+        },
+        "v2beat": {
+          "tvg_ids": ["V2BEAT.uk"],
+          "aliases": ["V2BEAT"],
+          "prefer_proxy": false
+        },
+        "XITE": {
+          "tvg_ids": ["XITEHits.nl", "XITE.nl"],
+          "aliases": ["XITE Hits", "XITE"],
+          "strict_match": true,
+          "prefer_proxy": false
+        },
+        "VEVO_POP": {
+          "tvg_ids": ["VevoPop.us", "VevoPop.uk"],
+          "aliases": ["Vevo Pop"],
+          "prefer_proxy": false
+        },
+        "VEVO_2K": {
+          "tvg_ids": ["Vevo2K.us", "Vevo2K.uk"],
+          "aliases": ["Vevo 2K"],
+          "prefer_proxy": false
+        },
+        "VEVO_90+00": {
+          "tvg_ids": ["Vevo90s.us", "Vevo90s.uk"],
+          "aliases": ["Vevo 90s", "Vevo 90s & 00s"],
+          "prefer_proxy": false
+        },
+        "VEVO_Hip-Hop+RnB": {
+          "tvg_ids": ["VevoHipHop.us", "VevoRnB.us"],
+          "aliases": ["Vevo Hip-Hop", "Vevo R&B"],
+          "prefer_proxy": false
+        },
+        "MTV_Biggest_POP": {
+          "tvg_ids": ["MTVBiggestPop.us"],
+          "aliases": ["MTV Biggest Pop"],
+          "prefer_proxy": false
+        },
+        "MTV_Rock's": {
+          "tvg_ids": ["MTVRocks.uk", "MTVRocks.us"],
+          "aliases": ["MTV Rocks"],
+          "prefer_proxy": false
+        },
+        "MTV_Yo!": {
+          "tvg_ids": ["MTVYo.us"],
+          "aliases": ["Yo! MTV", "MTV Yo"],
+          "strict_match": true,
+          "prefer_proxy": false
+        },
+        "MTV_Classic": {
+          "tvg_ids": ["MTVClassic.us", "MTVClassic.uk"],
+          "aliases": ["MTV Classic"],
+          "prefer_proxy": false
+        },
+        "Q_Music": {
+          "tvg_ids": ["Qmusic.nl", "QMusic.be"],
+          "aliases": ["Qmusic", "Q-Music"],
+          "prefer_proxy": false
+        },
+        "AfroBeats": {
+          "tvg_ids": ["AfrobeatTVEntertainment.uk"],
+          "aliases": ["Afrobeats", "Afrobeat TV"],
+          "prefer_proxy": false
+        },
+        "Deluxe_Dance": {
+          "tvg_ids": ["DeluxeDance.de"],
+          "aliases": ["Deluxe Dance"],
+          "prefer_proxy": false
+        },
+        "KissTV": {
+          "tvg_ids": ["KissTV.ro"],
+          "aliases": ["Kiss TV"],
+          "prefer_proxy": false
+        },
+        "Kronehit": {
+          "tvg_ids": ["Kronehit.at"],
+          "aliases": ["Kronehit"],
+          "prefer_proxy": false
+        },
+        "NRG91FM": {
+          "tvg_ids": ["NRG91.gr"],
+          "aliases": ["NRG 91", "NRG 91 FM"],
+          "prefer_proxy": true
+        },
+        "ImpactTV_Dance": {
+          "tvg_ids": ["ImpactTVDance.ro"],
+          "aliases": ["Impact TV Dance"],
+          "prefer_proxy": false
+        },
+        "Óčko_Star": {
+          "tvg_ids": ["OckoStar.cz", "OckoGold.cz"],
+          "aliases": ["Ocko Star", "Ocko Gold"],
+          "prefer_proxy": false
+        },
+        "Oxygenmusic": {
+          "tvg_ids": ["OxygenMusic.hu"],
+          "aliases": ["Oxygen Music"],
+          "prefer_proxy": false
+        },
+        "Deejay_TV": {
+          "tvg_ids": ["DeejayTV.it"],
+          "aliases": ["Deejay TV"],
+          "prefer_proxy": false
+        },
+        "Radio_KISS_KISS": {
+          "tvg_ids": ["KissKissTV.it"],
+          "aliases": ["Kiss Kiss TV", "Radio Kiss Kiss"],
+          "prefer_proxy": false
+        },
+        "DBM": {
+          "tvg_ids": ["DBMTV.fr"],
+          "aliases": ["DBM TV"],
+          "strict_match": true,
+          "prefer_proxy": false
+        },
+        "MOOZ_Dance": {
+          "tvg_ids": ["MoozDance.ro"],
+          "aliases": ["Mooz Dance"],
+          "prefer_proxy": false
+        },
+        "VEVO_ROCK": {
+          "tvg_ids": ["VevoRock.us"],
+          "aliases": ["Vevo Rock"],
+          "prefer_proxy": false
+        },
+        "ROCK_TV": {
+          "tvg_ids": ["RockTV.ro"],
+          "aliases": ["Rock TV"],
+          "prefer_proxy": false
+        },
+        "NOW_ROCK": {
+          "tvg_ids": ["NOWRock.uk"],
+          "aliases": ["NOW Rock"],
+          "prefer_proxy": false
+        },
+        "XITE_Rock_On": {
+          "tvg_ids": ["XITERockOn.us", "XITERock.nl"],
+          "aliases": ["XITE Rock On"],
+          "prefer_proxy": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: Daily IPTV Channels Monitor
+
+on:
+  schedule:
+    # Щоденний запуск о 04:17 UTC (06:17 за київським часом узимку / 07:17 улітку)
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor-iptv:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        working-directory: IPTV
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run IPTV channel monitor & updater
+        working-directory: IPTV
+        env:
+          TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python iptv_monitor.py --config channels_config.json --report last_run_report.json
+
+      - name: Commit updated monitoring report
+        working-directory: IPTV
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add last_run_report.json || true
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Щоденний звіт моніторингу IPTV-каналів"
+            git pull --rebase origin main
+            git push
+          fi
