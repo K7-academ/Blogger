@@ -586,18 +586,40 @@ def verify_hls_url_detailed(
         }
     )
 
+    def _check_response_chain(resp: requests.Response, stage_name: str) -> Optional[str]:
+        """Перевіряє всі проміжні редиректи (history) та фінальний URL на CORS і заглушки (stub)."""
+        for hop in resp.history:
+            hop_url = (hop.url or "").lower()
+            loc_url = (hop.headers.get("Location") or "").lower()
+            if any(pat in hop_url or pat in loc_url for pat in STUB_PATTERNS):
+                return f"Редирект на відеозаглушку ({stage_name})"
+            if require_cors:
+                hop_acao = hop.headers.get("Access-Control-Allow-Origin", "")
+                if hop_acao not in ("*", blog_origin):
+                    return f"Немає CORS на редиректі HTTP {hop.status_code} ({stage_name}, ACAO='{hop_acao}')"
+        final_low = (resp.url or "").lower()
+        if any(pat in final_low for pat in STUB_PATTERNS):
+            return f"URL вказує на відеозаглушку ({stage_name})"
+        return None
+
     def _verify_media_segment(seg_url: str, seg_duration: float) -> Tuple[bool, str, dict]:
+        if any(pat in seg_url.lower() for pat in STUB_PATTERNS):
+            return False, "URL сегмента вказує на відеозаглушку (stub)", {}
         r3 = session.get(seg_url, timeout=timeout, stream=True)
+        chain_err3 = _check_response_chain(r3, "сегмент")
         status3 = r3.status_code
         acao3 = r3.headers.get("Access-Control-Allow-Origin", "")
         content_len_hdr = r3.headers.get("Content-Length", "")
         seg_buf = b""
-        for part in r3.iter_content(chunk_size=188 * 25):
-            seg_buf += part
-            if len(seg_buf) >= 188 * 250:
-                break
+        if not chain_err3 and status3 == 200:
+            for part in r3.iter_content(chunk_size=188 * 25):
+                seg_buf += part
+                if len(seg_buf) >= 188 * 250:
+                    break
         r3.close()
 
+        if chain_err3:
+            return False, chain_err3, {}
         if status3 != 200 or len(seg_buf) < 256:
             return False, f"Сегмент HTTP {status3} ({len(seg_buf)} Б)", {}
         if require_cors and acao3 not in ("*", blog_origin):
@@ -619,16 +641,20 @@ def verify_hls_url_detailed(
 
     try:
         r1 = session.get(url, timeout=timeout, stream=True)
+        chain_err1 = _check_response_chain(r1, "master")
         status1 = r1.status_code
         acao1 = r1.headers.get("Access-Control-Allow-Origin", "")
         raw_chunk = b""
-        for part in r1.iter_content(chunk_size=4096):
-            raw_chunk += part
-            if len(raw_chunk) >= 65536:
-                break
+        if not chain_err1 and status1 == 200:
+            for part in r1.iter_content(chunk_size=4096):
+                raw_chunk += part
+                if len(raw_chunk) >= 65536:
+                    break
         final_u1 = r1.url
         r1.close()
 
+        if chain_err1:
+            return False, chain_err1, empty_quality
         if status1 != 200:
             return False, f"Master HTTP {status1}", empty_quality
 
@@ -663,7 +689,14 @@ def verify_hls_url_detailed(
             last_fail_reason = "Не вдалося перевірити variant"
             for var in variants[:3]:
                 try:
+                    if any(pat in var["url"].lower() for pat in STUB_PATTERNS):
+                        last_fail_reason = "URL variant вказує на відеозаглушку (stub)"
+                        continue
                     r2 = session.get(var["url"], timeout=timeout)
+                    chain_err2 = _check_response_chain(r2, "variant")
+                    if chain_err2:
+                        last_fail_reason = chain_err2
+                        continue
                     if r2.status_code != 200 or "#EXTM3U" not in r2.text:
                         last_fail_reason = f"Variant HTTP {r2.status_code}"
                         continue
