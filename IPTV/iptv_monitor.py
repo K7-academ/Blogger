@@ -5,6 +5,8 @@
 
 Особливості:
 - Глибока перевірка HLS-потоків: master .m3u8 -> variant .m3u8 -> реальний відеосегмент (.ts/.m4s).
+- Визначення та ранжування кандидатів за найкращою якістю зображення: роздільна здатність (HLS #EXT-X-STREAM-INF,
+  H.264 SPS / MPEG-2 у MPEG-TS та метадані M3U), бітрейт (BANDWIDTH), частота кадрів (FRAME-RATE) і ABR.
 - Відсіювання DRM (SAMPLE-AES), прострочених заглушок (stub_, /stubs/, authnoaccess, subscrabe, VOD-заглушок),
   непідтримуваних протоколів (srt://, rtmp://) та несумісних із Chromium MSE аудіодоріжок (MP2).
 - Перевірка CORS-заголовків (Access-Control-Allow-Origin) для прямих HTTPS-потоків.
@@ -109,13 +111,230 @@ def is_raw_ip_url(url: str) -> bool:
     return bool(re.match(r"^https?://\d+\.\d+\.\d+\.\d+", url))
 
 
-def parse_mpegts_audio_is_mp2_only(buf: bytes) -> bool:
+def extract_metadata_quality(name: str, tvg_id: str = "") -> Tuple[int, int]:
     """
-    Перевіряє PMT-таблицю MPEG-TS сегмента: повертає True, якщо аудіодоріжка
-    має виключно несумісний із Chromium MSE кодек MPEG-1/2 Audio (0x03/0x04) без AAC.
+    Витягує заявлену роздільну здатність (height, width) із назви каналу M3U та tvg-id.
+    Повертає (0, 0), якщо якість у метаданих не вказано.
     """
+    raw_name = name or ""
+    raw_tvg = tvg_id or ""
+
+    # 1. Явний формат WxH у назві (наприклад 1920x1080, 1280x720)
+    m_wh = re.search(r"(?:^|[^0-9])(\d{3,4})\s*[xX×]\s*(\d{3,4})(?:[^0-9]|$)", raw_name)
+    if m_wh:
+        w, h = int(m_wh.group(1)), int(m_wh.group(2))
+        if 160 <= w <= 7680 and 144 <= h <= 4320:
+            return h, w
+
+    # 2. Явна вертикальна роздільна здатність у пікселях: (2160p), (1080p), 1080i, (720p), (576p) тощо
+    heights = []
+    for m_p in re.finditer(r"(?:^|[^0-9a-zA-Z])(\d{3,4})([pi])(?:\b|[^a-zA-Z0-9])", raw_name, flags=re.IGNORECASE):
+        h = int(m_p.group(1))
+        if 240 <= h <= 4320:
+            heights.append(h)
+    if heights:
+        return max(heights), 0
+
+    # 3. Стандартизовані текстові позначки якості у назві каналу або суфіксі tvg-id (@HD, @SD, @4K)
+    tvg_suffix = raw_tvg.split("@", 1)[1] if "@" in raw_tvg else ""
+    combined = f"{raw_name} {tvg_suffix}"
+
+    if re.search(r"(?:^|[^a-zA-Z0-9])8k(?:$|[^a-zA-Z0-9])", combined, flags=re.IGNORECASE):
+        return 4320, 0
+    if re.search(r"(?:^|[^a-zA-Z0-9])(4k|uhd|ultra\s*hd)(?:$|[^a-zA-Z0-9])", combined, flags=re.IGNORECASE):
+        return 2160, 0
+    if re.search(r"(?:^|[^a-zA-Z0-9])(fhd|full\s*hd)(?:$|[^a-zA-Z0-9])", combined, flags=re.IGNORECASE):
+        return 1080, 0
+    if re.search(r"(?:^|[^a-zA-Z0-9])hd(?:$|[^a-zA-Z0-9])", combined, flags=re.IGNORECASE):
+        return 720, 0
+    if re.search(r"(?:^|[^a-zA-Z0-9])sd(?:$|[^a-zA-Z0-9])", combined, flags=re.IGNORECASE):
+        return 480, 0
+
+    return 0, 0
+
+
+class _BitReader:
+    """Побітовий зчитувач для розбору Exp-Golomb полів H.264 SPS (ITU-T H.264)."""
+
+    def __init__(self, data: bytes):
+        self.data = data
+        self.bit_pos = 0
+        self.total_bits = len(data) * 8
+
+    def read_bits(self, count: int) -> int:
+        if count == 0:
+            return 0
+        if self.bit_pos + count > self.total_bits:
+            raise ValueError("EOF")
+        val = 0
+        for _ in range(count):
+            byte_idx = self.bit_pos >> 3
+            shift = 7 - (self.bit_pos & 7)
+            val = (val << 1) | ((self.data[byte_idx] >> shift) & 1)
+            self.bit_pos += 1
+        return val
+
+    def read_ue(self) -> int:
+        zeros = 0
+        while self.bit_pos < self.total_bits and self.read_bits(1) == 0:
+            zeros += 1
+            if zeros > 31:
+                raise ValueError("Invalid ue")
+        if zeros == 0:
+            return 0
+        return (1 << zeros) - 1 + self.read_bits(zeros)
+
+    def read_se(self) -> int:
+        code = self.read_ue()
+        return ((code + 1) >> 1) if (code & 1) else -(code >> 1)
+
+
+def _remove_emulation_prevention(nal_body: bytes) -> bytes:
+    """Видаляє emulation prevention bytes (0x00 0x00 0x03 -> 0x00 0x00) із RBSP."""
+    out = bytearray()
+    i = 0
+    n = len(nal_body)
+    while i < n:
+        if i + 2 < n and nal_body[i] == 0 and nal_body[i + 1] == 0 and nal_body[i + 2] == 3:
+            out.append(0)
+            out.append(0)
+            i += 3
+        else:
+            out.append(nal_body[i])
+            i += 1
+    return bytes(out)
+
+
+def _parse_h264_sps_resolution(sps_rbsp: bytes) -> Tuple[int, int]:
+    """Повертає (width, height) із RBSP-даних H.264 Sequence Parameter Set (SPS)."""
+    try:
+        br = _BitReader(sps_rbsp)
+        profile_idc = br.read_bits(8)
+        br.read_bits(8)  # constraint_set flags + reserved
+        br.read_bits(8)  # level_idc
+        br.read_ue()     # seq_parameter_set_id
+
+        chroma_format_idc = 1
+        separate_colour_plane_flag = 0
+
+        if profile_idc in (100, 110, 122, 244, 44, 83, 86, 118, 128, 138, 139, 134, 135):
+            chroma_format_idc = br.read_ue()
+            if chroma_format_idc == 3:
+                separate_colour_plane_flag = br.read_bits(1)
+            br.read_ue()  # bit_depth_luma_minus8
+            br.read_ue()  # bit_depth_chroma_minus8
+            br.read_bits(1)  # qpprime_y_zero_transform_bypass_flag
+            if br.read_bits(1):  # seq_scaling_matrix_present_flag
+                scaling_count = 8 if chroma_format_idc != 3 else 12
+                for idx in range(scaling_count):
+                    if br.read_bits(1):
+                        size = 16 if idx < 6 else 64
+                        last_scale = 8
+                        next_scale = 8
+                        for _ in range(size):
+                            if next_scale != 0:
+                                delta = br.read_se()
+                                next_scale = (last_scale + delta + 256) % 256
+                            last_scale = last_scale if next_scale == 0 else next_scale
+
+        br.read_ue()  # log2_max_frame_num_minus4
+        pic_order_cnt_type = br.read_ue()
+        if pic_order_cnt_type == 0:
+            br.read_ue()  # log2_max_pic_order_cnt_lsb_minus4
+        elif pic_order_cnt_type == 1:
+            br.read_bits(1)
+            br.read_se()
+            br.read_se()
+            cycle_len = br.read_ue()
+            for _ in range(cycle_len):
+                br.read_se()
+
+        br.read_ue()     # max_num_ref_frames
+        br.read_bits(1)  # gaps_in_frame_num_value_allowed_flag
+        pic_width_in_mbs_minus1 = br.read_ue()
+        pic_height_in_map_units_minus1 = br.read_ue()
+        frame_mbs_only_flag = br.read_bits(1)
+        if not frame_mbs_only_flag:
+            br.read_bits(1)  # mb_adaptive_frame_field_flag
+        br.read_bits(1)  # direct_8x8_inference_flag
+
+        crop_left = crop_right = crop_top = crop_bottom = 0
+        if br.read_bits(1):  # frame_cropping_flag
+            crop_left = br.read_ue()
+            crop_right = br.read_ue()
+            crop_top = br.read_ue()
+            crop_bottom = br.read_ue()
+
+        chroma_array_type = 0 if separate_colour_plane_flag else chroma_format_idc
+        if chroma_array_type == 0:
+            crop_unit_x = 1
+            crop_unit_y = 2 - frame_mbs_only_flag
+        elif chroma_array_type == 1:
+            crop_unit_x = 2
+            crop_unit_y = 2 * (2 - frame_mbs_only_flag)
+        elif chroma_array_type == 2:
+            crop_unit_x = 2
+            crop_unit_y = 2 - frame_mbs_only_flag
+        else:
+            crop_unit_x = 1
+            crop_unit_y = 2 - frame_mbs_only_flag
+
+        width = (pic_width_in_mbs_minus1 + 1) * 16 - (crop_left + crop_right) * crop_unit_x
+        height = (2 - frame_mbs_only_flag) * (pic_height_in_map_units_minus1 + 1) * 16 - (
+            crop_top + crop_bottom
+        ) * crop_unit_y
+
+        if 160 <= width <= 7680 and 120 <= height <= 4320 and 0.5 <= (width / height) <= 3.0:
+            return width, height
+    except Exception:
+        pass
+    return 0, 0
+
+
+def _extract_resolution_from_h264_stream(es_data: bytes) -> Tuple[int, int]:
+    """Знаходить SPS NAL unit (type 7) у байтовому потоці Annex-B H.264 і повертає (width, height)."""
+    n = len(es_data)
+    i = 0
+    while i < n - 5:
+        idx = es_data.find(b"\x00\x00\x01", i)
+        if idx == -1 or idx + 4 >= n:
+            break
+        nal_start = idx + 3
+        nal_type = es_data[nal_start] & 0x1F
+        if nal_type == 7:
+            next_sc = es_data.find(b"\x00\x00\x01", nal_start + 1)
+            nal_end = next_sc if next_sc != -1 else min(n, nal_start + 256)
+            if nal_end > nal_start + 1 and es_data[nal_end - 1] == 0:
+                nal_end -= 1
+            rbsp = _remove_emulation_prevention(es_data[nal_start + 1 : nal_end])
+            w, h = _parse_h264_sps_resolution(rbsp)
+            if w > 0 and h > 0:
+                return w, h
+        i = nal_start + 1
+    return 0, 0
+
+
+def _extract_resolution_from_mpeg2_stream(es_data: bytes) -> Tuple[int, int]:
+    """Витягує (width, height) із sequence header (00 00 01 B3) потоку MPEG-2 Video."""
+    idx = es_data.find(b"\x00\x00\x01\xb3")
+    if idx != -1 and idx + 7 <= len(es_data):
+        b0, b1, b2 = es_data[idx + 4], es_data[idx + 5], es_data[idx + 6]
+        width = (b0 << 4) | (b1 >> 4)
+        height = ((b1 & 0x0F) << 8) | b2
+        if 160 <= width <= 7680 and 120 <= height <= 4320 and 0.5 <= (width / height) <= 3.0:
+            return width, height
+    return 0, 0
+
+
+def inspect_mpegts_segment(buf: bytes) -> dict:
+    """
+    Аналізує MPEG-TS сегмент:
+    - визначає, чи аудіодоріжка має виключно несумісний із Chromium MSE кодек MP2 без AAC;
+    - за можливості витягує фактичну роздільну здатність відео (width, height) із H.264 SPS або MPEG-2.
+    """
+    result = {"mp2_only": False, "width": 0, "height": 0}
     if len(buf) < 188 * 4 or buf[0] != 0x47:
-        return False
+        return result
 
     pmt_pids = set()
 
@@ -150,10 +369,13 @@ def parse_mpegts_audio_is_mp2_only(buf: bytes) -> bool:
                 break
 
     if not pmt_pids:
-        return False
+        return result
 
     has_aac = False
     has_mp2 = False
+    h264_pids = set()
+    mpeg2_pids = set()
+
     for off in range(0, len(buf) - 188, 188):
         pkt = buf[off : off + 188]
         if pkt[0] != 0x47:
@@ -170,15 +392,346 @@ def parse_mpegts_audio_is_mp2_only(buf: bytes) -> bool:
                     end = min(3 + seclen - 4, len(sec))
                     while pos + 5 <= end:
                         stype = sec[pos]
+                        es_pid = ((sec[pos + 1] & 0x1F) << 8) | sec[pos + 2]
                         eslen = ((sec[pos + 3] & 0x0F) << 8) | sec[pos + 4]
                         if stype in (0x0F, 0x11):
                             has_aac = True
                         elif stype in (0x03, 0x04):
                             has_mp2 = True
+                        elif stype == 0x1B:
+                            h264_pids.add(es_pid)
+                        elif stype in (0x01, 0x02):
+                            mpeg2_pids.add(es_pid)
                         pos += 5 + eslen
                     break
 
-    return has_mp2 and not has_aac
+    result["mp2_only"] = has_mp2 and not has_aac
+
+    video_pids = h264_pids | mpeg2_pids
+    if video_pids:
+        pes_buffers: Dict[int, bytearray] = {pid: bytearray() for pid in video_pids}
+        for off in range(0, len(buf) - 188, 188):
+            pkt = buf[off : off + 188]
+            if pkt[0] != 0x47:
+                continue
+            pid = ((pkt[1] & 0x1F) << 8) | pkt[2]
+            if pid not in video_pids:
+                continue
+            pl, pusi = get_payload(pkt)
+            if not pl:
+                continue
+            if pusi and len(pl) >= 9 and pl[0:3] == b"\x00\x00\x01":
+                pes_hdr_len = pl[8]
+                data_off = 9 + pes_hdr_len
+                if data_off < len(pl):
+                    pes_buffers[pid].extend(pl[data_off:])
+            else:
+                pes_buffers[pid].extend(pl)
+
+        for pid in h264_pids:
+            w, h = _extract_resolution_from_h264_stream(bytes(pes_buffers[pid]))
+            if w > 0 and h > 0:
+                result["width"], result["height"] = w, h
+                return result
+
+        for pid in mpeg2_pids:
+            w, h = _extract_resolution_from_mpeg2_stream(bytes(pes_buffers[pid]))
+            if w > 0 and h > 0:
+                result["width"], result["height"] = w, h
+                return result
+
+    return result
+
+
+def parse_mpegts_audio_is_mp2_only(buf: bytes) -> bool:
+    """
+    Перевіряє PMT-таблицю MPEG-TS сегмента: повертає True, якщо аудіодоріжка
+    має виключно несумісний із Chromium MSE кодек MPEG-1/2 Audio (0x03/0x04) без AAC.
+    """
+    return bool(inspect_mpegts_segment(buf)["mp2_only"])
+
+
+def parse_hls_stream_variants(master_text: str, base_url: str) -> List[dict]:
+    """
+    Розбирає всі варіанти якості #EXT-X-STREAM-INF у HLS master-плейлисті
+    та сортує їх за спаданням якості зображення (height, width, bandwidth, frame_rate).
+    """
+    lines = [ln.strip() for ln in master_text.splitlines()]
+    variants: List[dict] = []
+    pending_attrs: Optional[dict] = None
+
+    for line in lines:
+        if not line:
+            continue
+        if line.startswith("#EXT-X-STREAM-INF:"):
+            attr_str = line.split(":", 1)[1]
+            attrs = {}
+            for k, v in re.findall(r'([A-Z0-9-]+)\s*=\s*("[^"]*"|[^,]*)', attr_str, flags=re.IGNORECASE):
+                attrs[k.upper()] = v.strip().strip('"')
+            pending_attrs = attrs
+            continue
+        if line.startswith("#"):
+            continue
+        if pending_attrs is not None:
+            width = 0
+            height = 0
+            res_str = pending_attrs.get("RESOLUTION", "")
+            m_res = re.match(r"^(\d+)[xX](\d+)$", res_str)
+            if m_res:
+                width, height = int(m_res.group(1)), int(m_res.group(2))
+
+            bw = 0
+            for bw_key in ("BANDWIDTH", "AVERAGE-BANDWIDTH"):
+                raw_bw = pending_attrs.get(bw_key, "")
+                if raw_bw.isdigit():
+                    bw = max(bw, int(raw_bw))
+
+            fps = 0.0
+            raw_fps = pending_attrs.get("FRAME-RATE", "")
+            try:
+                if raw_fps:
+                    fps = float(raw_fps)
+            except ValueError:
+                fps = 0.0
+
+            codecs = pending_attrs.get("CODECS", "").lower()
+            has_video_codec = any(vc in codecs for vc in ("avc1", "hvc1", "hev1", "vp09", "av01", "mp4v", "dvh1", "dvhe"))
+            has_audio_codec = any(ac in codecs for ac in ("mp4a", "ac-3", "ec-3", "opus", "mp3"))
+            is_audio_only = (width == 0 and height == 0) and bool(codecs) and has_audio_codec and not has_video_codec
+
+            variants.append(
+                {
+                    "url": urljoin(base_url, line),
+                    "width": width,
+                    "height": height,
+                    "bandwidth": bw,
+                    "frame_rate": fps,
+                    "codecs": codecs,
+                    "is_audio_only": is_audio_only,
+                }
+            )
+            pending_attrs = None
+
+    video_variants = [v for v in variants if not v["is_audio_only"]]
+    chosen = video_variants if video_variants else variants
+    chosen.sort(key=lambda v: (v["height"], v["width"], v["bandwidth"], v["frame_rate"]), reverse=True)
+    return chosen
+
+
+def extract_first_extinf_duration(playlist_text: str) -> float:
+    """Повертає тривалість (у секундах) першого сегмента #EXTINF у медіаплейлисті."""
+    m = re.search(r"#EXTINF:\s*([0-9]+(?:\.[0-9]+)?)", playlist_text)
+    if m:
+        try:
+            dur = float(m.group(1))
+            if 0.5 <= dur <= 60.0:
+                return dur
+        except ValueError:
+            pass
+    return 0.0
+
+
+def format_quality_summary(quality: dict) -> str:
+    """Формує стислий опис якості відеопотоку для логів та звіту."""
+    w = int(quality.get("width", 0) or 0)
+    h = int(quality.get("height", 0) or 0)
+    bw_kbps = int(quality.get("bandwidth_kbps", 0) or 0)
+    fps = float(quality.get("frame_rate", 0.0) or 0.0)
+    src = quality.get("quality_source", "unknown")
+
+    parts = []
+    if w > 0 and h > 0:
+        parts.append(f"{w}x{h}")
+    elif h > 0:
+        parts.append(f"{h}p")
+    if bw_kbps > 0:
+        parts.append(f"{bw_kbps} kbps")
+    if fps > 0:
+        fps_str = f"{fps:.0f}" if abs(fps - round(fps)) < 0.05 else f"{fps:.2f}"
+        parts.append(f"{fps_str} fps")
+    if not parts:
+        return "невизначена"
+    return f"{', '.join(parts)} [{src}]"
+
+
+def verify_hls_url_detailed(
+    url: str,
+    blog_origin: str,
+    timeout: int = 8,
+    require_cors: bool = True,
+) -> Tuple[bool, str, dict]:
+    """
+    Виконує повну перевірку HLS-посилання (master -> variant -> 1-й сегмент + перевірка заглушок, DRM, CORS, кодеків)
+    та повертає технічні параметри якості відео (width, height, bandwidth, frame_rate, is_abr, quality_source).
+    """
+    empty_quality = {
+        "width": 0,
+        "height": 0,
+        "bandwidth": 0,
+        "frame_rate": 0.0,
+        "is_abr": False,
+        "quality_source": "unknown",
+    }
+
+    if not (url.startswith("http://") or url.startswith("https://")):
+        return False, "Непідтримуваний протокол", empty_quality
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": DEFAULT_BROWSER_UA, "Origin": blog_origin})
+
+    def _verify_media_segment(seg_url: str, seg_duration: float) -> Tuple[bool, str, dict]:
+        r3 = session.get(seg_url, timeout=timeout, stream=True)
+        status3 = r3.status_code
+        acao3 = r3.headers.get("Access-Control-Allow-Origin", "")
+        content_len_hdr = r3.headers.get("Content-Length", "")
+        seg_buf = b""
+        for part in r3.iter_content(chunk_size=188 * 25):
+            seg_buf += part
+            if len(seg_buf) >= 188 * 250:
+                break
+        r3.close()
+
+        if status3 != 200 or len(seg_buf) < 256:
+            return False, f"Сегмент HTTP {status3} ({len(seg_buf)} Б)", {}
+        if require_cors and acao3 not in ("*", blog_origin):
+            return False, f"Немає CORS на сегменті (ACAO='{acao3}')", {}
+
+        ts_info = inspect_mpegts_segment(seg_buf)
+        if ts_info["mp2_only"]:
+            return False, "Несумісний із Chromium MSE аудіокодек MP2", {}
+
+        est_bw = 0
+        if content_len_hdr.isdigit() and seg_duration > 0:
+            est_bw = int(int(content_len_hdr) * 8 / seg_duration)
+
+        return True, "OK", {
+            "ts_width": ts_info["width"],
+            "ts_height": ts_info["height"],
+            "est_bandwidth": est_bw,
+        }
+
+    try:
+        r1 = session.get(url, timeout=timeout, stream=True)
+        status1 = r1.status_code
+        acao1 = r1.headers.get("Access-Control-Allow-Origin", "")
+        raw_chunk = b""
+        for part in r1.iter_content(chunk_size=4096):
+            raw_chunk += part
+            if len(raw_chunk) >= 65536:
+                break
+        final_u1 = r1.url
+        r1.close()
+
+        if status1 != 200:
+            return False, f"Master HTTP {status1}", empty_quality
+
+        if require_cors and acao1 not in ("*", blog_origin):
+            return False, f"Немає CORS на master (ACAO='{acao1}')", empty_quality
+
+        if len(raw_chunk) >= 376 and raw_chunk[0] == 0x47 and raw_chunk[188] == 0x47:
+            return False, "Сирий MPEG-TS (не HLS .m3u8)", empty_quality
+
+        txt1 = raw_chunk.decode("utf-8", errors="replace")
+        if "#EXTM3U" not in txt1:
+            return False, "Відповідь не містить #EXTM3U", empty_quality
+
+        low1 = txt1.lower()
+        if any(pat in low1 for pat in STUB_PATTERNS):
+            return False, "Виявлено відеозаглушку (stub)", empty_quality
+        if "PLAYLIST-TYPE:VOD" in txt1.upper():
+            return False, "Статичний VOD-плейлист (не прямий ефір)", empty_quality
+        if any(drm in txt1 for drm in DRM_PATTERNS):
+            return False, "Потік захищено DRM", empty_quality
+
+        entries1 = [x.strip() for x in txt1.splitlines() if x.strip() and not x.startswith("#")]
+        if not entries1:
+            return False, "Порожній master-плейлист", empty_quality
+
+        # Якщо це master-плейлист із варіантами якості — перевіряємо варіанти від найвищої якості до нижчої
+        if "#EXT-X-STREAM-INF" in txt1:
+            variants = parse_hls_stream_variants(txt1, final_u1)
+            if not variants:
+                variants = [{"url": urljoin(final_u1, entries1[0]), "width": 0, "height": 0, "bandwidth": 0, "frame_rate": 0.0}]
+
+            last_fail_reason = "Не вдалося перевірити variant"
+            for var in variants[:3]:
+                try:
+                    r2 = session.get(var["url"], timeout=timeout)
+                    if r2.status_code != 200 or "#EXTM3U" not in r2.text:
+                        last_fail_reason = f"Variant HTTP {r2.status_code}"
+                        continue
+                    acao2 = r2.headers.get("Access-Control-Allow-Origin", "")
+                    if require_cors and acao2 not in ("*", blog_origin):
+                        last_fail_reason = f"Немає CORS на variant (ACAO='{acao2}')"
+                        continue
+                    low2 = r2.text.lower()
+                    if any(pat in low2 for pat in STUB_PATTERNS):
+                        last_fail_reason = "Виявлено відеозаглушку у variant"
+                        continue
+                    if "PLAYLIST-TYPE:VOD" in r2.text.upper():
+                        last_fail_reason = "VOD-плейлист у variant"
+                        continue
+                    if any(drm in r2.text for drm in DRM_PATTERNS):
+                        last_fail_reason = "Variant захищено DRM"
+                        continue
+                    entries2 = [x.strip() for x in r2.text.splitlines() if x.strip() and not x.startswith("#")]
+                    if not entries2:
+                        last_fail_reason = "Порожній variant-плейлист"
+                        continue
+
+                    seg_url = urljoin(r2.url, entries2[0])
+                    seg_dur = extract_first_extinf_duration(r2.text)
+                    seg_ok, seg_reason, seg_meta = _verify_media_segment(seg_url, seg_dur)
+                    if not seg_ok:
+                        last_fail_reason = seg_reason
+                        continue
+
+                    w = var["width"] or seg_meta.get("ts_width", 0)
+                    h = var["height"] or seg_meta.get("ts_height", 0)
+                    bw = var["bandwidth"] or seg_meta.get("est_bandwidth", 0)
+                    src = "hls_manifest" if var["height"] > 0 else ("mpegts_sps" if h > 0 else "unknown")
+                    quality = {
+                        "width": w,
+                        "height": h,
+                        "bandwidth": bw,
+                        "frame_rate": var["frame_rate"],
+                        "is_abr": True,
+                        "quality_source": src,
+                    }
+                    q_label = format_quality_summary({**quality, "bandwidth_kbps": round(bw / 1000) if bw else 0})
+                    return True, f"OK (HLS + сегмент 200 + CORS | {q_label})", quality
+                except requests.exceptions.Timeout:
+                    last_fail_reason = "Таймаут variant/сегмента"
+                except Exception as exc:
+                    last_fail_reason = f"Помилка variant: {str(exc)[:60]}"
+
+            return False, last_fail_reason, empty_quality
+
+        # Однорівневий медіаплейлист без #EXT-X-STREAM-INF
+        seg_url = urljoin(final_u1, entries1[0])
+        seg_dur = extract_first_extinf_duration(txt1)
+        seg_ok, seg_reason, seg_meta = _verify_media_segment(seg_url, seg_dur)
+        if not seg_ok:
+            return False, seg_reason, empty_quality
+
+        w = seg_meta.get("ts_width", 0)
+        h = seg_meta.get("ts_height", 0)
+        bw = seg_meta.get("est_bandwidth", 0)
+        quality = {
+            "width": w,
+            "height": h,
+            "bandwidth": bw,
+            "frame_rate": 0.0,
+            "is_abr": False,
+            "quality_source": "mpegts_sps" if h > 0 else "unknown",
+        }
+        q_label = format_quality_summary({**quality, "bandwidth_kbps": round(bw / 1000) if bw else 0})
+        return True, f"OK (HLS + сегмент 200 + CORS | {q_label})", quality
+
+    except requests.exceptions.Timeout:
+        return False, "Таймаут з'єднання", empty_quality
+    except Exception as exc:
+        return False, f"Помилка мережі: {str(exc)[:80]}", empty_quality
 
 
 def verify_hls_url(
@@ -191,98 +744,13 @@ def verify_hls_url(
     Виконує повну перевірку HLS-посилання (master -> variant -> 1-й сегмент + перевірка заглушок, DRM, CORS, кодеків).
     Повертає (is_ok, reason).
     """
-    if not (url.startswith("http://") or url.startswith("https://")):
-        return False, "Непідтримуваний протокол"
-
-    session = requests.Session()
-    session.headers.update({"User-Agent": DEFAULT_BROWSER_UA, "Origin": blog_origin})
-
-    try:
-        r1 = session.get(url, timeout=timeout, stream=True)
-        status1 = r1.status_code
-        acao1 = r1.headers.get("Access-Control-Allow-Origin", "")
-        raw_chunk = b""
-        for part in r1.iter_content(chunk_size=4096):
-            raw_chunk += part
-            if len(raw_chunk) >= 32768:
-                break
-        final_u1 = r1.url
-        r1.close()
-
-        if status1 != 200:
-            return False, f"Master HTTP {status1}"
-
-        if require_cors and acao1 not in ("*", blog_origin):
-            return False, f"Немає CORS на master (ACAO='{acao1}')"
-
-        if len(raw_chunk) >= 376 and raw_chunk[0] == 0x47 and raw_chunk[188] == 0x47:
-            return False, "Сирий MPEG-TS (не HLS .m3u8)"
-
-        txt1 = raw_chunk.decode("utf-8", errors="replace")
-        if "#EXTM3U" not in txt1:
-            return False, "Відповідь не містить #EXTM3U"
-
-        low1 = txt1.lower()
-        if any(pat in low1 for pat in STUB_PATTERNS):
-            return False, "Виявлено відеозаглушку (stub)"
-        if "PLAYLIST-TYPE:VOD" in txt1.upper():
-            return False, "Статичний VOD-плейлист (не прямий ефір)"
-        if any(drm in txt1 for drm in DRM_PATTERNS):
-            return False, "Потік захищено DRM"
-
-        entries1 = [x.strip() for x in txt1.splitlines() if x.strip() and not x.startswith("#")]
-        if not entries1:
-            return False, "Порожній master-плейлист"
-
-        next_url = urljoin(final_u1, entries1[0])
-
-        # Якщо це master-плейлист із варіантами якості — перевіряємо перший variant
-        if "#EXT-X-STREAM-INF" in txt1:
-            r2 = session.get(next_url, timeout=timeout)
-            if r2.status_code != 200 or "#EXTM3U" not in r2.text:
-                return False, f"Variant HTTP {r2.status_code}"
-            acao2 = r2.headers.get("Access-Control-Allow-Origin", "")
-            if require_cors and acao2 not in ("*", blog_origin):
-                return False, f"Немає CORS на variant (ACAO='{acao2}')"
-            low2 = r2.text.lower()
-            if any(pat in low2 for pat in STUB_PATTERNS):
-                return False, "Виявлено відеозаглушку у variant"
-            if "PLAYLIST-TYPE:VOD" in r2.text.upper():
-                return False, "VOD-плейлист у variant"
-            if any(drm in r2.text for drm in DRM_PATTERNS):
-                return False, "Variant захищено DRM"
-            entries2 = [x.strip() for x in r2.text.splitlines() if x.strip() and not x.startswith("#")]
-            if not entries2:
-                return False, "Порожній variant-плейлист"
-            seg_url = urljoin(r2.url, entries2[0])
-        else:
-            seg_url = next_url
-
-        # Завантажуємо початок першого медіасегмента для перевірки реального відеопотоку
-        r3 = session.get(seg_url, timeout=timeout, stream=True)
-        status3 = r3.status_code
-        acao3 = r3.headers.get("Access-Control-Allow-Origin", "")
-        seg_buf = b""
-        for part in r3.iter_content(chunk_size=188 * 20):
-            seg_buf += part
-            if len(seg_buf) >= 188 * 120:
-                break
-        r3.close()
-
-        if status3 != 200 or len(seg_buf) < 256:
-            return False, f"Сегмент HTTP {status3} ({len(seg_buf)} Б)"
-        if require_cors and acao3 not in ("*", blog_origin):
-            return False, f"Немає CORS на сегменті (ACAO='{acao3}')"
-
-        if parse_mpegts_audio_is_mp2_only(seg_buf):
-            return False, "Несумісний із Chromium MSE аудіокодек MP2"
-
-        return True, "OK (HLS + сегмент 200 + CORS)"
-
-    except requests.exceptions.Timeout:
-        return False, "Таймаут з'єднання"
-    except Exception as exc:
-        return False, f"Помилка мережі: {str(exc)[:80]}"
+    ok, reason, _quality = verify_hls_url_detailed(
+        url=url,
+        blog_origin=blog_origin,
+        timeout=timeout,
+        require_cors=require_cors,
+    )
+    return ok, reason
 
 
 def check_current_stream(url: str, blog_origin: str, timeout: int, retries: int) -> Tuple[bool, str]:
@@ -439,10 +907,12 @@ def find_replacement_stream(
     current_url: str,
     iptv_streams: List[dict],
     config: dict,
-) -> Optional[Tuple[str, str, str]]:
+) -> Optional[Tuple[str, str, str, dict]]:
     """
-    Шукає робочу заміну для неробочого каналу у завантаженому індексі iptv-org/streams.
-    Повертає (new_browser_url, source_file, verified_reason) або None.
+    Шукає робочу заміну для неробочого каналу у завантаженому індексі iptv-org/streams,
+    перевіряє групу релевантних кандидатів і обирає потік із найкращою якістю зображення
+    (роздільна здатність, бітрейт, частота кадрів, ABR).
+    Повертає (new_browser_url, source_desc, verified_reason, quality_meta) або None.
     """
     target_tvg_ids = {t.lower().split("@")[0] for t in channel_cfg.get("tvg_ids", [])}
     strict_match = bool(channel_cfg.get("strict_match", False))
@@ -452,7 +922,7 @@ def find_replacement_stream(
         target_aliases.add(normalize_key(channel_label))
     target_aliases.discard("")
 
-    matched_candidates: List[Tuple[int, dict]] = []
+    matched_candidates: List[dict] = []
     seen_raw = set()
 
     for st in iptv_streams:
@@ -464,12 +934,12 @@ def find_replacement_stream(
         if raw_u in seen_raw:
             continue
 
-        score = 0
+        match_score = 0
         st_norm = st["norm_name"]
         if st["tvg_base"] and st["tvg_base"] in target_tvg_ids:
-            score = 100
+            match_score = 100
         elif st_norm and st_norm in target_aliases:
-            score = 80
+            match_score = 80
         elif not strict_match and len(st_norm) >= 6:
             for alias in target_aliases:
                 if (
@@ -478,27 +948,54 @@ def find_replacement_stream(
                     and len(st_norm) <= len(alias) + 18
                 ):
                     if re.search(rf"(?:^|\s){re.escape(alias)}(?:\s|$)", st_norm):
-                        score = 50
+                        match_score = 50
                         break
 
-        if score > 0:
-            # Невеликий бонус потокам без позначки [Geo-blocked] та HTTPS
-            if "[geo-blocked]" not in st["name"].lower():
-                score += 5
-            if raw_u.startswith("https://"):
-                score += 3
+        if match_score > 0:
+            meta_h, meta_w = extract_metadata_quality(st["name"], st.get("tvg_id", ""))
+            low_name = st["name"].lower()
             seen_raw.add(raw_u)
-            matched_candidates.append((score, st))
+            matched_candidates.append(
+                {
+                    "stream": st,
+                    "match_score": match_score,
+                    "is_exact": 1 if match_score >= 80 else 0,
+                    "meta_height": meta_h,
+                    "meta_width": meta_w,
+                    "not_geo_blocked": 0 if "[geo-blocked]" in low_name else 1,
+                    "not_not247": 0 if "[not 24/7]" in low_name else 1,
+                    "is_https": 1 if raw_u.startswith("https://") else 0,
+                }
+            )
 
-    matched_candidates.sort(key=lambda pair: pair[0], reverse=True)
+    if not matched_candidates:
+        return None
+
+    # Попереднє сортування кандидатів: спершу точні збіги, далі найвища заявлена якість зображення
+    matched_candidates.sort(
+        key=lambda c: (
+            c["is_exact"],
+            c["meta_height"],
+            c["meta_width"],
+            c["not_geo_blocked"],
+            c["not_not247"],
+            c["match_score"],
+            c["is_https"],
+        ),
+        reverse=True,
+    )
 
     worker_proxy = config["worker_proxy"]
+    proxy_base = worker_proxy.rstrip("/") + "/"
     blog_origin = config["blog_origin"]
     timeout = int(config.get("request_timeout_sec", 8))
     prefer_proxy = bool(channel_cfg.get("prefer_proxy", False))
+    max_probe = max(1, int(config.get("max_candidates_to_probe", 12)))
+    probe_workers = max(1, min(5, int(config.get("candidate_probe_workers", 5))))
     current_norm = unquote(current_url)
 
-    for _score, st in matched_candidates:
+    def _probe_candidate(cand: dict) -> Optional[dict]:
+        st = cand["stream"]
         browser_urls = build_candidate_browser_urls(
             raw_url=st["url"],
             worker_proxy=worker_proxy,
@@ -508,9 +1005,82 @@ def find_replacement_stream(
         for cand_url in browser_urls:
             if cand_url == current_url or unquote(cand_url) == current_norm:
                 continue
-            ok, reason = verify_hls_url(cand_url, blog_origin=blog_origin, timeout=timeout, require_cors=True)
+            ok, reason, q_verified = verify_hls_url_detailed(
+                cand_url,
+                blog_origin=blog_origin,
+                timeout=timeout,
+                require_cors=True,
+            )
             if ok:
-                return cand_url, f"{st['file']} ({st['name']})", reason
+                v_h = int(q_verified.get("height", 0) or 0)
+                v_w = int(q_verified.get("width", 0) or 0)
+                v_bw = int(q_verified.get("bandwidth", 0) or 0)
+                v_fps = float(q_verified.get("frame_rate", 0.0) or 0.0)
+                v_abr = 1 if q_verified.get("is_abr") else 0
+                v_src = q_verified.get("quality_source", "unknown")
+
+                eff_h = v_h if v_h > 0 else cand["meta_height"]
+                eff_w = v_w if v_w > 0 else cand["meta_width"]
+                eff_src = v_src if v_h > 0 else ("m3u_metadata" if cand["meta_height"] > 0 else "unknown")
+                is_direct = 0 if cand_url.startswith(proxy_base) else 1
+
+                quality_info = {
+                    "width": eff_w,
+                    "height": eff_h,
+                    "bandwidth_kbps": round(v_bw / 1000) if v_bw > 0 else 0,
+                    "frame_rate": round(v_fps, 2) if v_fps > 0 else 0.0,
+                    "is_abr": bool(v_abr),
+                    "quality_source": eff_src,
+                }
+                rank_key = (
+                    eff_h,
+                    eff_w,
+                    v_bw,
+                    v_fps,
+                    1 if v_h > 0 else 0,
+                    v_abr,
+                    cand["not_geo_blocked"],
+                    cand["not_not247"],
+                    cand["match_score"],
+                    is_direct,
+                )
+                return {
+                    "url": cand_url,
+                    "source": f"{st['file']} ({st['name']})",
+                    "reason": reason,
+                    "quality": quality_info,
+                    "rank_key": rank_key,
+                }
+        return None
+
+    # Перевіряємо спершу точні збіги (tvg-id / alias), а неточні (partial) — лише якщо точних робочих немає
+    tiers = [
+        [c for c in matched_candidates if c["is_exact"] == 1],
+        [c for c in matched_candidates if c["is_exact"] == 0],
+    ]
+
+    total_evaluated = 0
+    for tier in tiers:
+        if not tier:
+            continue
+        for start in range(0, len(tier), max_probe):
+            batch = tier[start : start + max_probe]
+            working_results: List[dict] = []
+            with ThreadPoolExecutor(max_workers=min(probe_workers, len(batch))) as pool:
+                futs = [pool.submit(_probe_candidate, cand) for cand in batch]
+                for fut in as_completed(futs):
+                    total_evaluated += 1
+                    res = fut.result()
+                    if res is not None:
+                        working_results.append(res)
+
+            if working_results:
+                working_results.sort(key=lambda item: item["rank_key"], reverse=True)
+                best = working_results[0]
+                best_quality = dict(best["quality"])
+                best_quality["candidates_evaluated"] = total_evaluated
+                best_quality["working_candidates_found"] = len(working_results)
+                return best["url"], best["source"], best["reason"], best_quality
 
     return None
 
@@ -646,11 +1216,13 @@ def process_page(
         )
 
         if found:
-            new_url, src_desc, ver_reason = found
+            new_url, src_desc, ver_reason, quality_meta = found
             updated_html, did_replace = replace_button_url_in_html(updated_html, current_url, new_url)
             if did_replace:
                 changes_made += 1
-                print(f"  [REPLACED] {label} <- {src_desc} | {new_url}")
+                q_summary = format_quality_summary(quality_meta)
+                w_cnt = quality_meta.get("working_candidates_found", 1)
+                print(f"  [REPLACED] {label} <- {src_desc} | якість: {q_summary} (обрано найкращий із {w_cnt}) | {new_url}")
                 report["replaced"].append(
                     {
                         "channel": label,
@@ -659,6 +1231,7 @@ def process_page(
                         "source": src_desc,
                         "reason_old_failed": reason,
                         "verify": ver_reason,
+                        "quality": quality_meta,
                     }
                 )
             else:

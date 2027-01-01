@@ -34,6 +34,8 @@
   "request_timeout_sec": 8,
   "retries_before_replace": 2,
   "max_workers": 10,
+  "max_candidates_to_probe": 12,
+  "candidate_probe_workers": 5,
   "pages": [
     {
       "name": "LIVE SPORT",
