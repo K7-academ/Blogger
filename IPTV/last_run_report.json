@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2027-01-01T13:19:32.156011+00:00",
+  "timestamp_utc": "2027-01-01T13:47:17.709204+00:00",
   "iptv_org_streams_commit": "0e0de12026",
   "streams_indexed": 6127,
   "dry_run": false,
@@ -58,6 +58,10 @@
           "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8"
         },
         {
+          "channel": "Sports Grid",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8"
+        },
+        {
           "channel": "Motor sport revue HD",
           "url": "https://stream.polar.cz/vctv/vctvlive-1/playlist.m3u8"
         },
@@ -82,26 +86,7 @@
           "url": "https://video-proxy.s750083.workers.dev/?url=http://iptv.prosto.tv:7000/ch344/video.m3u8"
         }
       ],
-      "replaced": [
-        {
-          "channel": "Sports Grid",
-          "old_url": "https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8",
-          "new_url": "https://video-proxy.s750083.workers.dev/?url=https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8",
-          "source": "current_stream_proxy (Sports Grid (Worker proxy))",
-          "reason_old_failed": "Немає CORS на сегменті (ACAO='')",
-          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 4507 kbps [mpegts_sps])",
-          "quality": {
-            "width": 1920,
-            "height": 1080,
-            "bandwidth_kbps": 4507,
-            "frame_rate": 0.0,
-            "is_abr": false,
-            "quality_source": "mpegts_sps",
-            "candidates_evaluated": 1,
-            "working_candidates_found": 1
-          }
-        }
-      ],
+      "replaced": [],
       "broken_no_replacement": [
         {
           "channel": "Суспільне СПОРТ",
@@ -142,6 +127,10 @@
         {
           "channel": "totalmusic_Dance",
           "url": "https://cdn.global.elektamedia.com/live/c7eds/Totalmusic_Dance/SA_LIVE_hls_enc/master.m3u8"
+        },
+        {
+          "channel": "TRACE_Hits_UK",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8"
         },
         {
           "channel": "TRACE_URBAN",
@@ -204,10 +193,6 @@
           "url": "https://tv.broadcasting.ro/kisstv/a629c031-2170-4ee9-a36d-87a891aa3131.m3u8"
         },
         {
-          "channel": "Kronehit",
-          "url": "https://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b1628000.m3u8"
-        },
-        {
           "channel": "NRG91FM",
           "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18&url=http://tv.nrg91.gr:1935/onweb/live/master.m3u8"
         },
@@ -236,6 +221,10 @@
           "url": "https://dbmtv.vedge.infomaniak.com/livecast/dbmtv/playlist.m3u8"
         },
         {
+          "channel": "VEVO_ROCK",
+          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=https://jmp2.uk/plu-61d4b38226b8a50007fe03a6.m3u8"
+        },
+        {
           "channel": "ROCK_TV",
           "url": "https://tv.broadcasting.ro/rocktv/85c83a80-4f71-4f2d-a8d6-43f676896bcb.m3u8"
         },
@@ -246,44 +235,137 @@
       ],
       "replaced": [
         {
-          "channel": "TRACE_Hits_UK",
-          "old_url": "https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8",
-          "new_url": "https://video-proxy.s750083.workers.dev/?url=https://channels.trace.plus/Traceprod/UK_FAST/abr.m3u8",
-          "source": "current_stream_proxy (TRACE_Hits_UK (Worker proxy))",
+          "channel": "M2 HD",
+          "old_url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/330/index.m3u8",
+          "new_url": "https://iptv.prosto.tv/ch123/index.m3u8",
+          "source": "config_fallback (M2 HD (1080p, Prosto TV))",
           "reason_old_failed": "Master HTTP 403",
-          "verify": "OK (HLS + сегмент 200 + CORS | 1280x720, 2048 kbps [hls_manifest])",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 7260 kbps, 25 fps [hls_manifest])",
           "quality": {
-            "width": 1280,
-            "height": 720,
-            "bandwidth_kbps": 2048,
-            "frame_rate": 0.0,
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 7260,
+            "frame_rate": 25.0,
             "is_abr": true,
             "quality_source": "hls_manifest",
             "candidates_evaluated": 1,
             "working_candidates_found": 1
           }
+        },
+        {
+          "channel": "M1 HD",
+          "old_url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/218/index.m3u8",
+          "new_url": "https://iptv.prosto.tv/ch122/index.m3u8",
+          "source": "config_fallback (M1 HD (1080p, Prosto TV))",
+          "reason_old_failed": "Master HTTP 403",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 7210 kbps, 25 fps [hls_manifest])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 7210,
+            "frame_rate": 25.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 2,
+            "working_candidates_found": 1
+          }
+        },
+        {
+          "channel": "UA music HD",
+          "old_url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/281/index.m3u8",
+          "new_url": "https://iptv.prosto.tv/ch133/index.m3u8",
+          "source": "config_fallback (UA Music HD (1080p, Prosto TV))",
+          "reason_old_failed": "Master HTTP 403",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 7040 kbps, 25 fps [hls_manifest])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 7040,
+            "frame_rate": 25.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 1,
+            "working_candidates_found": 1
+          }
+        },
+        {
+          "channel": "4_Ever",
+          "old_url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/257/index.m3u8",
+          "new_url": "https://iptv.prosto.tv/ch132/index.m3u8",
+          "source": "config_fallback (4ever Music HD (1080p, Prosto TV))",
+          "reason_old_failed": "Master HTTP 403",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 6980 kbps, 25 fps [hls_manifest])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 6980,
+            "frame_rate": 25.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 1,
+            "working_candidates_found": 1
+          }
+        },
+        {
+          "channel": "XITE",
+          "old_url": "https://d726x48n2pd5h.cloudfront.net/XITE_Hits.m3u8",
+          "new_url": "https://d1tv319beetxim.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wtuzbb5c78yuk/XITE_Hits.m3u8",
+          "source": "config_fallback (XITE Hits CA (1080p, Samsung TV Plus))",
+          "reason_old_failed": "Помилка мережі: HTTPSConnectionPool(host='d726x48n2pd5h.cloudfront.net', port=443): Max retries ",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 6046 kbps, 25 fps [hls_manifest])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 6046,
+            "frame_rate": 25.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 3,
+            "working_candidates_found": 2
+          }
+        },
+        {
+          "channel": "Kronehit",
+          "old_url": "https://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b1628000.m3u8",
+          "new_url": "https://bitcdn-kronehit.bitmovin.com/v2/hls/playlist.m3u8",
+          "source": "at.m3u (Kronehit (1080p))",
+          "reason_old_failed": "Сегмент HTTP 404 (0 Б)",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 3128 kbps [hls_manifest])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 3128,
+            "frame_rate": 0.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 2,
+            "working_candidates_found": 1
+          }
+        },
+        {
+          "channel": "XITE_Rock_On",
+          "old_url": "https://d198ro05q94rc4.cloudfront.net/XITE_Rock_On.m3u8",
+          "new_url": "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-aymdlk6wg6qsy.m3u8",
+          "source": "config_fallback (XITE Rock x Metal US (1080p, Samsung TV Plus))",
+          "reason_old_failed": "Помилка мережі: HTTPSConnectionPool(host='d198ro05q94rc4.cloudfront.net', port=443): Max retries",
+          "verify": "OK (HLS + сегмент 200 + CORS | 1920x1080, 6046 kbps, 25 fps [hls_manifest])",
+          "quality": {
+            "width": 1920,
+            "height": 1080,
+            "bandwidth_kbps": 6046,
+            "frame_rate": 25.0,
+            "is_abr": true,
+            "quality_source": "hls_manifest",
+            "candidates_evaluated": 3,
+            "working_candidates_found": 2
+          }
         }
       ],
       "broken_no_replacement": [
         {
-          "channel": "M2 HD",
-          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/330/index.m3u8",
-          "reason": "Master HTTP 403"
-        },
-        {
-          "channel": "M1 HD",
-          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/218/index.m3u8",
-          "reason": "Master HTTP 403"
-        },
-        {
           "channel": "MEGOGO LIVE",
           "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18&url=https://ext.cdn.nashnet.tv/228.0.2.214/index.m3u8",
           "reason": "Master HTTP 404"
-        },
-        {
-          "channel": "UA music HD",
-          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/281/index.m3u8",
-          "reason": "Master HTTP 403"
         },
         {
           "channel": "EU music HD",
@@ -296,29 +378,9 @@
           "reason": "Master HTTP 403"
         },
         {
-          "channel": "4_Ever",
-          "url": "https://video-proxy.s750083.workers.dev/?url=http://stream.mcquack.net/257/index.m3u8",
-          "reason": "Master HTTP 403"
-        },
-        {
-          "channel": "XITE",
-          "url": "https://d726x48n2pd5h.cloudfront.net/XITE_Hits.m3u8",
-          "reason": "Помилка мережі: HTTPSConnectionPool(host='d726x48n2pd5h.cloudfront.net', port=443): Max retries "
-        },
-        {
           "channel": "MOOZ_Dance",
           "url": "https://rtmp.digitalbroadcast.ro/moozdance/moozdance.m3u8",
           "reason": "Помилка мережі: HTTPSConnectionPool(host='rtmp.digitalbroadcast.ro', port=443): Max retries exce"
-        },
-        {
-          "channel": "VEVO_ROCK",
-          "url": "https://video-proxy.s750083.workers.dev/?ua=VLC/3.0.18%20LibVLC/3.0.18&url=https://jmp2.uk/plu-61d4b38226b8a50007fe03a6.m3u8",
-          "reason": "Master HTTP 429"
-        },
-        {
-          "channel": "XITE_Rock_On",
-          "url": "https://d198ro05q94rc4.cloudfront.net/XITE_Rock_On.m3u8",
-          "reason": "Помилка мережі: HTTPSConnectionPool(host='d198ro05q94rc4.cloudfront.net', port=443): Max retries"
         }
       ]
     }
