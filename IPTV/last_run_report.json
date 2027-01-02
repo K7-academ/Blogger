@@ -1,7 +1,7 @@
 {
-  "timestamp_utc": "2027-01-01T14:46:39.387570+00:00",
-  "iptv_org_streams_commit": "0e0de12026",
-  "streams_indexed": 6127,
+  "timestamp_utc": "2027-01-02T11:32:39.418207+00:00",
+  "iptv_org_streams_commit": "bd2e15b8c3",
+  "streams_indexed": 6074,
   "dry_run": false,
   "pages": [
     {
@@ -74,10 +74,6 @@
           "url": "https://video-proxy.s750083.workers.dev/?url=http://digicom.hls.iptvdc.com/canalmotor/index.m3u8"
         },
         {
-          "channel": "Перший автомобільний",
-          "url": "https://cdn.telecloud.tv/CH1849/index.m3u8"
-        },
-        {
           "channel": "Turkmen Sport",
           "url": "https://video-proxy.s750083.workers.dev/?url=http://217-174-225-146.sslip.io/hls/ch004_720/index.m3u8"
         },
@@ -101,6 +97,11 @@
           "channel": "Суспільне СПОРТ",
           "url": "https://cdn15.live-tv.cloud/suspilne/sport-abr/playlist.m3u8",
           "reason": "Master HTTP 403"
+        },
+        {
+          "channel": "Перший автомобільний",
+          "url": "https://video-proxy.s750083.workers.dev/?url=https://cdn.telecloud.tv/CH1849/index.m3u8",
+          "reason": "Виявлено відеозаглушку (stub)"
         }
       ]
     },
